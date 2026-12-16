@@ -1,0 +1,573 @@
+{
+  "records": 1609754,
+  "cohorts": {
+    "2007": {
+      "total": 603,
+      "complete": 574,
+      "resolved_complete": 251,
+      "status": {
+        "Does not meet the credit policy. Status:Fully Paid": 239,
+        "Fully Paid": 206,
+        "Does not meet the credit policy. Status:Charged Off": 113,
+        "Charged Off": 45
+      }
+    },
+    "2008": {
+      "total": 2393,
+      "complete": 2393,
+      "resolved_complete": 1562,
+      "status": {
+        "Fully Paid": 1315,
+        "Does not meet the credit policy. Status:Fully Paid": 582,
+        "Does not meet the credit policy. Status:Charged Off": 249,
+        "Charged Off": 247
+      }
+    },
+    "2009": {
+      "total": 5281,
+      "complete": 5281,
+      "resolved_complete": 4716,
+      "status": {
+        "Fully Paid": 4122,
+        "Charged Off": 594,
+        "Does not meet the credit policy. Status:Fully Paid": 436,
+        "Does not meet the credit policy. Status:Charged Off": 129
+      }
+    },
+    "2010": {
+      "total": 9156,
+      "complete": 9156,
+      "resolved_complete": 8466,
+      "status": {
+        "Fully Paid": 7624,
+        "Charged Off": 842,
+        "Does not meet the credit policy. Status:Fully Paid": 532,
+        "Does not meet the credit policy. Status:Charged Off": 158
+      }
+    },
+    "2011": {
+      "total": 14101,
+      "complete": 14101,
+      "resolved_complete": 14101,
+      "status": {
+        "Fully Paid": 12602,
+        "Charged Off": 1499
+      }
+    },
+    "2012": {
+      "total": 43470,
+      "complete": 43470,
+      "resolved_complete": 43470,
+      "status": {
+        "Fully Paid": 37567,
+        "Charged Off": 5903
+      }
+    },
+    "2013": {
+      "total": 100422,
+      "complete": 100422,
+      "resolved_complete": 100422,
+      "status": {
+        "Fully Paid": 88044,
+        "Charged Off": 12378
+      }
+    },
+    "2014": {
+      "total": 162570,
+      "complete": 162570,
+      "resolved_complete": 162570,
+      "status": {
+        "Fully Paid": 140255,
+        "Charged Off": 22315
+      }
+    },
+    "2015": {
+      "total": 283173,
+      "complete": 283171,
+      "resolved_complete": 283024,
+      "status": {
+        "Fully Paid": 240894,
+        "Charged Off": 42132,
+        "Current": 72,
+        "Late (31-120 days)": 61,
+        "In Grace Period": 9,
+        "Late (16-30 days)": 5
+      }
+    },
+    "2016": {
+      "total": 323495,
+      "complete": 323453,
+      "resolved_complete": 232326,
+      "status": {
+        "Fully Paid": 186241,
+        "Current": 86623,
+        "Charged Off": 46112,
+        "Late (31-120 days)": 2831,
+        "In Grace Period": 1096,
+        "Late (16-30 days)": 584,
+        "Default": 8
+      }
+    },
+    "2017": {
+      "total": 320419,
+      "complete": 320108,
+      "resolved_complete": 128412,
+      "status": {
+        "Current": 183950,
+        "Fully Paid": 102817,
+        "Charged Off": 25721,
+        "Late (31-120 days)": 5101,
+        "In Grace Period": 1860,
+        "Late (16-30 days)": 957,
+        "Default": 13
+      }
+    },
+    "2018": {
+      "total": 344671,
+      "complete": 344020,
+      "resolved_complete": 41191,
+      "status": {
+        "Current": 296050,
+        "Fully Paid": 35804,
+        "Charged Off": 5464,
+        "Late (31-120 days)": 4481,
+        "In Grace Period": 1869,
+        "Late (16-30 days)": 999,
+        "Default": 4
+      }
+    }
+  },
+  "folds": {
+    "2012": {
+      "train": 420,
+      "latest": "2008-01-01",
+      "last_payment_exclusions": 2,
+      "unknown_last_payment": 0,
+      "test": 43470,
+      "base_brier": 0.11939378005630592,
+      "models": {
+        "price": {
+          "rows": 43470,
+          "auc": 0.6182062332894135,
+          "brier": 0.14763440363845445,
+          "predicted": 0.2801589624048211,
+          "observed": 0.13579480101219232,
+          "slope": 0.493957519071948,
+          "intercept": -1.3762086786306522,
+          "top_decile_capture": 0.15805522615619177,
+          "log_loss": 0.46361470829408336
+        },
+        "core": {
+          "rows": 43470,
+          "auc": 0.6186388783329626,
+          "brier": 0.13791895587046374,
+          "predicted": 0.2545708842245994,
+          "observed": 0.13579480101219232,
+          "slope": 0.5238271320667098,
+          "intercept": -1.2737931182075832,
+          "top_decile_capture": 0.16195155005929188,
+          "log_loss": 0.441581828932739
+        },
+        "expanded": {
+          "rows": 43470,
+          "auc": 0.6132357271745068,
+          "brier": 0.13789121685712882,
+          "predicted": 0.24330650060964293,
+          "observed": 0.13579480101219232,
+          "slope": 0.44831295100205837,
+          "intercept": -1.316211161988213,
+          "top_decile_capture": 0.16262917160765714,
+          "log_loss": 0.4407784961831622
+        },
+        "no_rate": {
+          "rows": 43470,
+          "auc": 0.5869713760632249,
+          "brier": 0.12358251454282312,
+          "predicted": 0.19999186422398832,
+          "observed": 0.13579480101219232,
+          "slope": 0.5117581932541958,
+          "intercept": -1.122024830521832,
+          "top_decile_capture": 0.1478909029307132,
+          "log_loss": 0.4113441128871199
+        }
+      },
+      "brier_delta": -2.773901333493006e-05,
+      "month_resampling_range": [
+        -0.000649846771155878,
+        0.0005916939616752194
+      ],
+      "shortfall": {
+        "severity": 0.5476050125011297,
+        "observed": 36073142.760000005,
+        "predicted": {
+          "price": 82251864.64408237,
+          "core": 74638174.70793414,
+          "expanded": 71674054.14418267,
+          "no_rate": 57895337.130021594
+        }
+      }
+    },
+    "2013": {
+      "train": 2050,
+      "latest": "2009-01-01",
+      "last_payment_exclusions": 2,
+      "unknown_last_payment": 1,
+      "test": 100422,
+      "base_brier": 0.10911337129828483,
+      "models": {
+        "price": {
+          "rows": 100422,
+          "auc": 0.6492156069653887,
+          "brier": 0.11845110852361525,
+          "predicted": 0.223400328307287,
+          "observed": 0.12325984346059628,
+          "slope": 0.7776567517492935,
+          "intercept": -1.003006418039511,
+          "top_decile_capture": 0.17619970916141542,
+          "log_loss": 0.3953928207624614
+        },
+        "core": {
+          "rows": 100422,
+          "auc": 0.6296054131455989,
+          "brier": 0.1128150036944855,
+          "predicted": 0.20391982323440697,
+          "observed": 0.12325984346059628,
+          "slope": 0.9876362345618667,
+          "intercept": -0.6337980199124812,
+          "top_decile_capture": 0.17652286314428825,
+          "log_loss": 0.3852995777813879
+        },
+        "expanded": {
+          "rows": 100422,
+          "auc": 0.6050358931273357,
+          "brier": 0.11653494960949916,
+          "predicted": 0.2105792288169274,
+          "observed": 0.12325984346059628,
+          "slope": 0.686733845692971,
+          "intercept": -1.0500042418990536,
+          "top_decile_capture": 0.15988043302633706,
+          "log_loss": 0.39445985197345784
+        },
+        "no_rate": {
+          "rows": 100422,
+          "auc": 0.5791118022636473,
+          "brier": 0.11638664361350769,
+          "predicted": 0.2041400984635244,
+          "observed": 0.12325984346059628,
+          "slope": 0.5507921521070778,
+          "intercept": -1.2005411788957638,
+          "top_decile_capture": 0.1443690418484408,
+          "log_loss": 0.3953113911110896
+        }
+      },
+      "brier_delta": 0.0037199459150136695,
+      "month_resampling_range": [
+        0.0032546098529945286,
+        0.004174067520047921
+      ],
+      "shortfall": {
+        "severity": 0.5768595829177423,
+        "observed": 75055422.6,
+        "predicted": {
+          "price": 155247667.26393098,
+          "core": 160605152.37275007,
+          "expanded": 167027501.18498272,
+          "no_rate": 164329666.72282127
+        }
+      }
+    },
+    "2014": {
+      "train": 7096,
+      "latest": "2010-01-01",
+      "last_payment_exclusions": 22,
+      "unknown_last_payment": 15,
+      "test": 162570,
+      "base_brier": 0.11843815425719757,
+      "models": {
+        "price": {
+          "rows": 162570,
+          "auc": 0.6576963442431243,
+          "brier": 0.11513515628150339,
+          "predicted": 0.15180198875403172,
+          "observed": 0.13726394783785445,
+          "slope": 0.889853640108819,
+          "intercept": -0.3012061984123494,
+          "top_decile_capture": 0.18574949585480618,
+          "log_loss": 0.3840046034206975
+        },
+        "core": {
+          "rows": 162570,
+          "auc": 0.6653226512865522,
+          "brier": 0.1140972118631387,
+          "predicted": 0.15500670369623754,
+          "observed": 0.13726394783785445,
+          "slope": 1.031827307351622,
+          "intercept": -0.09833686501089063,
+          "top_decile_capture": 0.1957875868250056,
+          "log_loss": 0.3812839069531294
+        },
+        "expanded": {
+          "rows": 162570,
+          "auc": 0.6472910146145333,
+          "brier": 0.11583044200544937,
+          "predicted": 0.15907549788693418,
+          "observed": 0.13726394783785445,
+          "slope": 0.8400170495869873,
+          "intercept": -0.42990187380227407,
+          "top_decile_capture": 0.18288146986332063,
+          "log_loss": 0.3865869340016693
+        },
+        "no_rate": {
+          "rows": 162570,
+          "auc": 0.6141356565155847,
+          "brier": 0.1172796822113189,
+          "predicted": 0.16063537990951876,
+          "observed": 0.13726394783785445,
+          "slope": 0.8004030064135896,
+          "intercept": -0.505579412014844,
+          "top_decile_capture": 0.15962357158861754,
+          "log_loss": 0.39313909745401837
+        }
+      },
+      "brier_delta": 0.0017332301423106735,
+      "month_resampling_range": [
+        0.0014876923259885416,
+        0.0020160660797270582
+      ],
+      "shortfall": {
+        "severity": 0.577261788150189,
+        "observed": 133432138.72,
+        "predicted": {
+          "price": 171870216.74670684,
+          "core": 182784893.6719423,
+          "expanded": 189384301.80018568,
+          "no_rate": 197915337.76655906
+        }
+      }
+    },
+    "2015": {
+      "train": 15909,
+      "latest": "2011-01-01",
+      "last_payment_exclusions": 35,
+      "unknown_last_payment": 29,
+      "test": 283024,
+      "base_brier": 0.1280035809407988,
+      "models": {
+        "price": {
+          "rows": 283024,
+          "auc": 0.6784295422674292,
+          "brier": 0.12188336396608,
+          "predicted": 0.11642589616000233,
+          "observed": 0.14886016733563232,
+          "slope": 1.0664948002484564,
+          "intercept": 0.42428126480814427,
+          "top_decile_capture": 0.20486102869620945,
+          "log_loss": 0.40138639680532046
+        },
+        "core": {
+          "rows": 283024,
+          "auc": 0.6839885777266144,
+          "brier": 0.12112954406270955,
+          "predicted": 0.11903250847528511,
+          "observed": 0.14886016733563232,
+          "slope": 0.9884971464579907,
+          "intercept": 0.25132342039560845,
+          "top_decile_capture": 0.20854002990671952,
+          "log_loss": 0.39852866065459597
+        },
+        "expanded": {
+          "rows": 283024,
+          "auc": 0.670621436619377,
+          "brier": 0.12190492646620454,
+          "predicted": 0.12587495322710782,
+          "observed": 0.14886016733563232,
+          "slope": 0.8351922528770552,
+          "intercept": -0.0915917880434546,
+          "top_decile_capture": 0.19671975504972586,
+          "log_loss": 0.4014032439533532
+        },
+        "no_rate": {
+          "rows": 283024,
+          "auc": 0.6314266133468924,
+          "brier": 0.12381249930392435,
+          "predicted": 0.13517409885353482,
+          "observed": 0.14886016733563232,
+          "slope": 0.8172020165660829,
+          "intercept": -0.20688949012808713,
+          "top_decile_capture": 0.1669317129904346,
+          "log_loss": 0.40846249041854565
+        }
+      },
+      "brier_delta": 0.0007753824034949583,
+      "month_resampling_range": [
+        0.0006420235398290566,
+        0.0009119857639494575
+      ],
+      "shortfall": {
+        "severity": 0.5591929728337552,
+        "observed": 266895667.33999997,
+        "predicted": {
+          "price": 229883043.9906615,
+          "core": 230765889.72340506,
+          "expanded": 247272467.11808476,
+          "no_rate": 275739429.44345945
+        }
+      }
+    }
+  },
+  "inputs": {
+    "price": [
+      "int_rate"
+    ],
+    "core": [
+      "loan_amnt",
+      "annual_inc",
+      "fico_range_low",
+      "dti",
+      "int_rate",
+      "inq_last_6mths"
+    ],
+    "expanded": [
+      "loan_amnt",
+      "annual_inc",
+      "fico_range_low",
+      "dti",
+      "int_rate",
+      "inq_last_6mths",
+      "revol_util",
+      "missing_revol",
+      "log_payment_burden",
+      "open_share",
+      "delinq",
+      "public_record",
+      "history",
+      "rent",
+      "consolidation",
+      "revolving"
+    ],
+    "no_rate": [
+      "loan_amnt",
+      "annual_inc",
+      "fico_range_low",
+      "dti",
+      "inq_last_6mths",
+      "revol_util",
+      "missing_revol",
+      "log_payment_burden",
+      "open_share",
+      "delinq",
+      "public_record",
+      "history",
+      "rent",
+      "consolidation",
+      "revolving"
+    ]
+  },
+  "original": {
+    "version": "319d6a2a5149",
+    "metrics": {
+      "rows": 283024,
+      "auc": 0.6828373201159786,
+      "brier": 0.1204297079698494,
+      "predicted": 0.14158936909909237,
+      "observed": 0.14886016733563232,
+      "slope": 1.3043134087802517,
+      "intercept": 0.5778226501492463,
+      "top_decile_capture": 0.20835014597327384,
+      "log_loss": 0.396060462349605
+    },
+    "deciles": [
+      {
+        "decile": 1,
+        "n": 28303,
+        "pd": 0.06158860999191189,
+        "rate": 0.03851181853513762,
+        "expected": 12655500.657589551,
+        "actual": 5167470.41
+      },
+      {
+        "decile": 2,
+        "n": 28303,
+        "pd": 0.0819556927972667,
+        "rate": 0.060735611065964736,
+        "expected": 17760849.281992443,
+        "actual": 8626891.219999999
+      },
+      {
+        "decile": 3,
+        "n": 28303,
+        "pd": 0.09567199418631829,
+        "rate": 0.08211143695014662,
+        "expected": 20750695.398336545,
+        "actual": 12659539.469999999
+      },
+      {
+        "decile": 4,
+        "n": 28303,
+        "pd": 0.10860391382701771,
+        "rate": 0.10338126700349787,
+        "expected": 22732506.57356191,
+        "actual": 16024557.78
+      },
+      {
+        "decile": 5,
+        "n": 28302,
+        "pd": 0.1222517005267292,
+        "rate": 0.12409017030598544,
+        "expected": 24726299.786539312,
+        "actual": 18971955.2
+      },
+      {
+        "decile": 6,
+        "n": 28302,
+        "pd": 0.13721642202804663,
+        "rate": 0.14642074765034274,
+        "expected": 28069530.52074539,
+        "actual": 24114235.36
+      },
+      {
+        "decile": 7,
+        "n": 28302,
+        "pd": 0.1539249075942217,
+        "rate": 0.17617129531481873,
+        "expected": 31906177.18737381,
+        "actual": 29752367.089999996
+      },
+      {
+        "decile": 8,
+        "n": 28302,
+        "pd": 0.17447313705817027,
+        "rate": 0.20383718465126138,
+        "expected": 37141336.00738078,
+        "actual": 36627312.34
+      },
+      {
+        "decile": 9,
+        "n": 28302,
+        "pd": 0.20471709335205152,
+        "rate": 0.24319836053989116,
+        "expected": 44639609.63745371,
+        "actual": 46456016.53
+      },
+      {
+        "decile": 10,
+        "n": 28302,
+        "pd": 0.27549794124835425,
+        "rate": 0.3101547593809625,
+        "expected": 63119882.23430736,
+        "actual": 68495321.94
+      }
+    ],
+    "at_observed_chargeoffs": 306770475.10566527,
+    "exposure": 3624277100.0,
+    "estimated": 303502387.2852808,
+    "actual": 266895667.33999997,
+    "realized_severity": 0.5088987798672446,
+    "train_severity": 0.5849293922096233,
+    "unresolved": 147,
+    "rate_bounds": [
+      0.1487828909033764,
+      0.14930201185855896
+    ]
+  }
+}

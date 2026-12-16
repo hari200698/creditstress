@@ -1,0 +1,478 @@
+{
+  "frozen": {
+    "training_chargeoffs": 886,
+    "severity": {
+      "constant": {
+        "weighted_rmse": 0.23963445502247263,
+        "weighted_mae": 0.1955367514723476,
+        "mse_delta_range": [
+          0.0,
+          0.0
+        ],
+        "estimate": 303502387.2852808,
+        "signed_error": 36606719.94528085,
+        "conditional_error": 39874807.76566524
+      },
+      "fractional": {
+        "weighted_rmse": 0.23672079507067686,
+        "weighted_mae": 0.19258900350625316,
+        "mse_delta_range": [
+          -0.0016335953668209682,
+          -0.0011539101729501839
+        ],
+        "estimate": 301302996.93790066,
+        "signed_error": 34407329.59790069,
+        "conditional_error": 38682166.55159774
+      },
+      "xgb": {
+        "weighted_rmse": 0.23936286637532053,
+        "weighted_mae": 0.19578469529917253,
+        "mse_delta_range": [
+          -0.00044706347496998916,
+          0.0002328065478331806
+        ],
+        "estimate": 295823186.2610844,
+        "signed_error": 28927518.921084404,
+        "conditional_error": 32917173.285397857
+      }
+    }
+  },
+  "version": "3.2.0",
+  "config": {
+    "max_depth": 3,
+    "eta": 0.06,
+    "min_child_weight": 10,
+    "reg_lambda": 10,
+    "tree_method": "hist",
+    "seed": 42,
+    "nthread": 3
+  },
+  "rounds": 80,
+  "folds": {
+    "2012": {
+      "train": 420,
+      "training_chargeoffs": 76,
+      "test": 43470,
+      "test_chargeoffs": 5903,
+      "observed": 36073142.760000005,
+      "core": {
+        "rows": 43470,
+        "auc": 0.6186388783329626,
+        "brier": 0.13791895587046374,
+        "predicted": 0.2545708842245994,
+        "observed": 0.13579480101219232,
+        "slope": 0.5238271320667098,
+        "intercept": -1.2737931182075832,
+        "top_decile_capture": 0.16195155005929188,
+        "log_loss": 0.441581828932739
+      },
+      "tree": {
+        "rows": 43470,
+        "auc": 0.5776897064471644,
+        "brier": 0.1310333431860195,
+        "predicted": 0.2238490872600996,
+        "observed": 0.13579480101219232,
+        "slope": 0.39159307687084033,
+        "intercept": -1.3357141329429374,
+        "top_decile_capture": 0.11299339318990344,
+        "log_loss": 0.4291336957581738
+      },
+      "severity": {
+        "constant": {
+          "weighted_rmse": 0.24913254652163483,
+          "weighted_mae": 0.2101779269235478,
+          "mse_delta_range": [
+            0.0,
+            0.0
+          ],
+          "estimate": 74638174.70793413,
+          "signed_error": 38565031.94793412,
+          "conditional_error": 1318532.2246046304
+        },
+        "fractional": {
+          "weighted_rmse": 0.24797353942429368,
+          "weighted_mae": 0.20993181772598815,
+          "mse_delta_range": [
+            -0.0009011717205139499,
+            -0.00019863609512393886
+          ],
+          "estimate": 72337214.99749766,
+          "signed_error": 36264072.23749766,
+          "conditional_error": -144862.142414096
+        },
+        "xgb": {
+          "weighted_rmse": 0.24913254847394184,
+          "weighted_mae": 0.21017792723423873,
+          "mse_delta_range": [
+            3.6527559061487484e-10,
+            1.6499979850898284e-09
+          ],
+          "estimate": 74638178.14105149,
+          "signed_error": 38565035.38105148,
+          "conditional_error": 1318533.9445021055
+        }
+      },
+      "mean_abs_shap": {
+        "pd": {
+          "loan_amnt": 0.048250243067741394,
+          "annual_inc": 0.08674263954162598,
+          "fico_range_low": 0.02076510153710842,
+          "dti": 0.05867058038711548,
+          "int_rate": 0.5656397342681885,
+          "inq_last_6mths": 0.278032124042511,
+          "revol_util": 0.07714200764894485,
+          "missing_revol": 0.0,
+          "log_payment_burden": 0.017792286351323128,
+          "open_share": 0.007187762763351202,
+          "delinq": 0.0,
+          "public_record": 0.0,
+          "history": 0.0737258791923523,
+          "rent": 0.08379640430212021,
+          "consolidation": 0.0,
+          "revolving": 0.0
+        },
+        "severity": {
+          "loan_amnt": 0.0,
+          "annual_inc": 0.0,
+          "fico_range_low": 0.0,
+          "dti": 0.0,
+          "int_rate": 0.0,
+          "inq_last_6mths": 0.0,
+          "revol_util": 0.0,
+          "missing_revol": 0.0,
+          "log_payment_burden": 0.0,
+          "open_share": 0.0,
+          "delinq": 0.0,
+          "public_record": 0.0,
+          "history": 0.0,
+          "rent": 0.0,
+          "consolidation": 0.0,
+          "revolving": 0.0
+        }
+      }
+    },
+    "2013": {
+      "train": 2050,
+      "training_chargeoffs": 319,
+      "test": 100422,
+      "test_chargeoffs": 12378,
+      "observed": 75055422.6,
+      "core": {
+        "rows": 100422,
+        "auc": 0.6296054131455989,
+        "brier": 0.1128150036944855,
+        "predicted": 0.20391982323440697,
+        "observed": 0.12325984346059628,
+        "slope": 0.9876362345618667,
+        "intercept": -0.6337980199124812,
+        "top_decile_capture": 0.17652286314428825,
+        "log_loss": 0.3852995777813879
+      },
+      "tree": {
+        "rows": 100422,
+        "auc": 0.576861143819606,
+        "brier": 0.1134023145362522,
+        "predicted": 0.18610991012781783,
+        "observed": 0.12325984346059628,
+        "slope": 0.5613372703101849,
+        "intercept": -1.1201735563277255,
+        "top_decile_capture": 0.12594926482468896,
+        "log_loss": 0.38650530205100775
+      },
+      "severity": {
+        "constant": {
+          "weighted_rmse": 0.24440462948056618,
+          "weighted_mae": 0.2006766793020482,
+          "mse_delta_range": [
+            0.0,
+            0.0
+          ],
+          "estimate": 160605152.3727501,
+          "signed_error": 85549729.77275011,
+          "conditional_error": 11620166.965128608
+        },
+        "fractional": {
+          "weighted_rmse": 0.25185015659529003,
+          "weighted_mae": 0.20430738965308146,
+          "mse_delta_range": [
+            0.0032347404490202254,
+            0.004140223396609505
+          ],
+          "estimate": 165906022.0583508,
+          "signed_error": 90850599.4583508,
+          "conditional_error": 14620641.54631795
+        },
+        "xgb": {
+          "weighted_rmse": 0.2569887585650846,
+          "weighted_mae": 0.20971688581647815,
+          "mse_delta_range": [
+            0.00534925730030594,
+            0.007390274036041961
+          ],
+          "estimate": 164602917.7116521,
+          "signed_error": 89547495.1116521,
+          "conditional_error": 12934081.28218686
+        }
+      },
+      "mean_abs_shap": {
+        "pd": {
+          "loan_amnt": 0.177494078874588,
+          "annual_inc": 0.0062377010472118855,
+          "fico_range_low": 0.12127729505300522,
+          "dti": 0.04776964709162712,
+          "int_rate": 0.20126445591449738,
+          "inq_last_6mths": 0.18285705149173737,
+          "revol_util": 0.049019962549209595,
+          "missing_revol": 0.0,
+          "log_payment_burden": 0.06355679780244827,
+          "open_share": 0.06021244823932648,
+          "delinq": 0.0,
+          "public_record": 0.03376910462975502,
+          "history": 0.10015442222356796,
+          "rent": 0.025696007534861565,
+          "consolidation": 0.0014092904748395085,
+          "revolving": 0.04097559303045273
+        },
+        "severity": {
+          "loan_amnt": 0.13279873132705688,
+          "annual_inc": 0.06931857764720917,
+          "fico_range_low": 0.05166633427143097,
+          "dti": 0.1305314004421234,
+          "int_rate": 0.0766657367348671,
+          "inq_last_6mths": 0.009395699948072433,
+          "revol_util": 0.02995263785123825,
+          "missing_revol": 0.0,
+          "log_payment_burden": 0.09494099766016006,
+          "open_share": 0.07735194265842438,
+          "delinq": 0.04431561380624771,
+          "public_record": 0.0,
+          "history": 0.02634902112185955,
+          "rent": 0.0031691063195466995,
+          "consolidation": 0.012497879564762115,
+          "revolving": 0.0
+        }
+      }
+    },
+    "2014": {
+      "train": 7096,
+      "training_chargeoffs": 946,
+      "test": 162570,
+      "test_chargeoffs": 22315,
+      "observed": 133432138.72,
+      "core": {
+        "rows": 162570,
+        "auc": 0.6653226512865522,
+        "brier": 0.1140972118631387,
+        "predicted": 0.15500670369623754,
+        "observed": 0.13726394783785445,
+        "slope": 1.031827307351622,
+        "intercept": -0.09833686501089063,
+        "top_decile_capture": 0.1957875868250056,
+        "log_loss": 0.3812839069531294
+      },
+      "tree": {
+        "rows": 162570,
+        "auc": 0.6405447091731297,
+        "brier": 0.11529424944077231,
+        "predicted": 0.15419106116639714,
+        "observed": 0.13726394783785445,
+        "slope": 1.092231908887493,
+        "intercept": 0.00891253079138172,
+        "top_decile_capture": 0.17714541788034954,
+        "log_loss": 0.38623385827554985
+      },
+      "severity": {
+        "constant": {
+          "weighted_rmse": 0.23965688243147992,
+          "weighted_mae": 0.19315506417681572,
+          "mse_delta_range": [
+            0.0,
+            0.0
+          ],
+          "estimate": 182784893.6719423,
+          "signed_error": 49352754.951942295,
+          "conditional_error": 22948512.636227317
+        },
+        "fractional": {
+          "weighted_rmse": 0.24408150457790115,
+          "weighted_mae": 0.19580306640313305,
+          "mse_delta_range": [
+            0.0017507471165342666,
+            0.002562892156645151
+          ],
+          "estimate": 187004032.63432413,
+          "signed_error": 53571893.914324135,
+          "conditional_error": 26212540.860117182
+        },
+        "xgb": {
+          "weighted_rmse": 0.24383024343272225,
+          "weighted_mae": 0.19590320988857832,
+          "mse_delta_range": [
+            0.0016397926881790757,
+            0.0024134003909608917
+          ],
+          "estimate": 183946431.0258276,
+          "signed_error": 50514292.30582759,
+          "conditional_error": 23826809.104361176
+        }
+      },
+      "mean_abs_shap": {
+        "pd": {
+          "loan_amnt": 0.05123807117342949,
+          "annual_inc": 0.04224151000380516,
+          "fico_range_low": 0.07906739413738251,
+          "dti": 0.020768236368894577,
+          "int_rate": 0.2654028534889221,
+          "inq_last_6mths": 0.08248306065797806,
+          "revol_util": 0.07897844910621643,
+          "missing_revol": 0.0,
+          "log_payment_burden": 0.11983618140220642,
+          "open_share": 0.044819798320531845,
+          "delinq": 0.001848608604632318,
+          "public_record": 0.04695581644773483,
+          "history": 0.06420653313398361,
+          "rent": 0.004100550431758165,
+          "consolidation": 0.06326785683631897,
+          "revolving": 0.06368953734636307
+        },
+        "severity": {
+          "loan_amnt": 0.037068143486976624,
+          "annual_inc": 0.04390302672982216,
+          "fico_range_low": 0.007959392853081226,
+          "dti": 0.02042119763791561,
+          "int_rate": 0.0610528327524662,
+          "inq_last_6mths": 0.07316654920578003,
+          "revol_util": 0.043027907609939575,
+          "missing_revol": 0.0,
+          "log_payment_burden": 0.06865543127059937,
+          "open_share": 0.03163551539182663,
+          "delinq": 0.004286138340830803,
+          "public_record": 0.0,
+          "history": 0.03081790916621685,
+          "rent": 0.003842736827209592,
+          "consolidation": 0.0007684117299504578,
+          "revolving": 0.0013041821075603366
+        }
+      }
+    },
+    "2015": {
+      "train": 15909,
+      "training_chargeoffs": 1794,
+      "test": 283024,
+      "test_chargeoffs": 42131,
+      "observed": 266895667.33999997,
+      "core": {
+        "rows": 283024,
+        "auc": 0.6839885777266144,
+        "brier": 0.12112954406270955,
+        "predicted": 0.11903250847528511,
+        "observed": 0.14886016733563232,
+        "slope": 0.9884971464579907,
+        "intercept": 0.25132342039560845,
+        "top_decile_capture": 0.20854002990671952,
+        "log_loss": 0.39852866065459597
+      },
+      "tree": {
+        "rows": 283024,
+        "auc": 0.6732893272458668,
+        "brier": 0.12205942259612511,
+        "predicted": 0.11712448074626458,
+        "observed": 0.14886016733563232,
+        "slope": 0.9877171362639371,
+        "intercept": 0.2662391666968512,
+        "top_decile_capture": 0.194987064157034,
+        "log_loss": 0.40185583518528967
+      },
+      "severity": {
+        "constant": {
+          "weighted_rmse": 0.23275206522588152,
+          "weighted_mae": 0.192756609441206,
+          "mse_delta_range": [
+            0.0,
+            0.0
+          ],
+          "estimate": 230765889.72340506,
+          "signed_error": -36129777.61659491,
+          "conditional_error": 26377155.3915403
+        },
+        "fractional": {
+          "weighted_rmse": 0.22997407249533616,
+          "weighted_mae": 0.18870573337530028,
+          "mse_delta_range": [
+            -0.0016675894082165874,
+            -0.0009078112791068897
+          ],
+          "estimate": 232324167.08601806,
+          "signed_error": -34571500.25398192,
+          "conditional_error": 28333370.886684835
+        },
+        "xgb": {
+          "weighted_rmse": 0.23069244831850697,
+          "weighted_mae": 0.19013466213202806,
+          "mse_delta_range": [
+            -0.0013950962070071067,
+            -0.0005362620059927549
+          ],
+          "estimate": 226245244.8073214,
+          "signed_error": -40650422.532678574,
+          "conditional_error": 21486504.54352942
+        }
+      },
+      "mean_abs_shap": {
+        "pd": {
+          "loan_amnt": 0.021033573895692825,
+          "annual_inc": 0.11701060086488724,
+          "fico_range_low": 0.042783647775650024,
+          "dti": 0.022199757397174835,
+          "int_rate": 0.3829566240310669,
+          "inq_last_6mths": 0.12146630883216858,
+          "revol_util": 0.06600702553987503,
+          "missing_revol": 0.0,
+          "log_payment_burden": 0.08900389820337296,
+          "open_share": 0.01750943809747696,
+          "delinq": 0.0007412540726363659,
+          "public_record": 0.06790624558925629,
+          "history": 0.043830931186676025,
+          "rent": 0.0,
+          "consolidation": 0.05163605138659477,
+          "revolving": 0.07107678800821304
+        },
+        "severity": {
+          "loan_amnt": 0.008695725351572037,
+          "annual_inc": 0.02283656969666481,
+          "fico_range_low": 0.007612680550664663,
+          "dti": 0.015569026581943035,
+          "int_rate": 0.14272628724575043,
+          "inq_last_6mths": 0.07199905812740326,
+          "revol_util": 0.04065471887588501,
+          "missing_revol": 0.0,
+          "log_payment_burden": 0.05907903611660004,
+          "open_share": 0.04234081879258156,
+          "delinq": 0.010332276113331318,
+          "public_record": 0.0,
+          "history": 0.03947242721915245,
+          "rent": 0.0035270920488983393,
+          "consolidation": 0.017897332087159157,
+          "revolving": 0.0
+        }
+      }
+    }
+  },
+  "gates": {
+    "fractional": {
+      "rmse_wins": 2,
+      "dollar_wins": 2,
+      "advance_to_review": false
+    },
+    "xgb": {
+      "rmse_wins": 1,
+      "dollar_wins": 0,
+      "advance_to_review": false
+    },
+    "pd_tree": {
+      "auc_wins": 0,
+      "brier_wins": 1,
+      "advance_to_review": false
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "mlflow": "3.18.1",
+  "experiment": "CreditStress-36m",
+  "completed": 25,
+  "study_hash": "d5a24b1d42bb96ee49fd9b9fedcf62e156f8924f828716feffef27215e64a6ef",
+  "models": {
+    "CreditStress-Benchmark": {
+      "version": "1",
+      "alias": "benchmark"
+    },
+    "CreditStress-TreeStudy": {
+      "version": "1",
+      "alias": "research"
+    }
+  },
+  "gates": {
+    "fractional": {
+      "rmse_wins": 2,
+      "dollar_wins": 2,
+      "advance_to_review": false
+    },
+    "xgb": {
+      "rmse_wins": 1,
+      "dollar_wins": 0,
+      "advance_to_review": false
+    },
+    "pd_tree": {
+      "auc_wins": 0,
+      "brier_wins": 1,
+      "advance_to_review": false
+    }
+  }
+}

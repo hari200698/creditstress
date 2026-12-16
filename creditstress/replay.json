@@ -1,0 +1,9 @@
+{
+  "version": "319d6a2a5149",
+  "rows": 1270605,
+  "score_calls": 128,
+  "monitor_calls": 128,
+  "max_abs_pd_difference": 0.0,
+  "p50_score_ms": 48.829399995156564,
+  "p95_score_ms": 72.28630498721031
+}
