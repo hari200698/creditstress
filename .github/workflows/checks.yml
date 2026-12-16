@@ -9,8 +9,8 @@ jobs:
       run:
         working-directory: creditstress
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: python -m pip install -r research.txt
@@ -23,7 +23,20 @@ jobs:
       - run: docker build -t creditstress:test .
       - name: Verify serving parity
         run: |
-          docker run -d --rm --name creditstress-ci -p 127.0.0.1:18091:8091 -v "$PWD/runs/real:/model:ro" creditstress:test
-          trap 'docker stop creditstress-ci' EXIT
-          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18091/health
-          python parity.py http://127.0.0.1:18091
+          set -euo pipefail
+          docker run -d --name creditstress-ci -p 127.0.0.1:18091:8091 -v "$PWD/runs/real:/model:ro" creditstress:test
+          cleanup() {
+            docker logs --tail 100 creditstress-ci
+            docker rm -f creditstress-ci
+          }
+          trap cleanup EXIT
+          for attempt in {1..45}; do
+            test "$(docker inspect -f '{{.State.Running}}' creditstress-ci)" = true
+            if curl -fsS --max-time 3 http://127.0.0.1:18091/health; then
+              python parity.py http://127.0.0.1:18091
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Server did not become ready" >&2
+          exit 1
