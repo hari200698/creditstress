@@ -61,7 +61,7 @@ Resources:
                 aws:RequestedRegion: us-east-1
           - Effect: Allow
             Action: [s3:GetBucket*, s3:ListBucket*, s3:GetObject*, s3:GetEncryptionConfiguration, s3:GetLifecycleConfiguration, s3:GetReplicationConfiguration, s3:PutBucketPublicAccessBlock, s3:PutBucketTagging, s3:PutEncryptionConfiguration, s3:PutLifecycleConfiguration, s3:PutObject, s3:DeleteObject*, s3:DeleteBucket, s3:AbortMultipartUpload, s3:ListMultipartUploadParts, s3:TagResource, s3:UntagResource, s3:ListTagsForResource]
-            Resource: ['arn:aws:s3:::creditstress-run-*', !Sub 'arn:aws:s3:us-east-1:${AWS::AccountId}:bucket/creditstress-run-*']
+            Resource: ['arn:aws:s3:::creditstress-run-*', 'arn:aws:s3:::creditstress-run-*/*']
             Condition:
               StringEquals:
                 aws:ResourceAccount: !Ref AWS::AccountId
