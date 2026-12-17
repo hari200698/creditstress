@@ -13,7 +13,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python -m pip install -r research.txt pyarrow psutil
+      - run: python -m pip install -r research.txt pyarrow psutil PyYAML
+      - run: python ../infra/test_access.py
       - run: python -m unittest -v
       - run: python check.py
       - run: python parity.py
@@ -40,4 +41,3 @@ jobs:
           done
           echo "Server did not become ready" >&2
           exit 1
-
