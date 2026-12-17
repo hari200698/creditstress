@@ -20,6 +20,10 @@ def test_access():
         and statement['Condition']['StringEquals']['aws:ResourceAccount'] == acct
         for statement in policy['Statement']
     )
+    linked = next(item for item in policy['Statement'] if item['Action']=='iam:CreateServiceLinkedRole')
+    service = 'ops.emr-serverless.amazonaws.com'
+    assert linked['Condition']['StringEquals']['iam:AWSServiceName'] == service
+    assert linked['Resource'] == f'arn:aws:iam::{acct}:role/aws-service-role/{service}/AWSServiceRoleForAmazonEMRServerless*'
     role=resources['Spark']['Properties']
     assert len(json.dumps(role['Policies'],separators=(',',':')))<=10240
     arns=re.findall(r'arn:aws:[^" ]+',json.dumps(resources))

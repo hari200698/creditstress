@@ -49,10 +49,10 @@ Resources:
                 iam:PassedToService: emr-serverless.amazonaws.com
           - Effect: Allow
             Action: iam:CreateServiceLinkedRole
-            Resource: !Sub 'arn:aws:iam::${AWS::AccountId}:role/aws-service-role/emr-serverless.amazonaws.com/AWSServiceRoleForAmazonEMRServerless*'
+            Resource: !Sub 'arn:aws:iam::${AWS::AccountId}:role/aws-service-role/ops.emr-serverless.amazonaws.com/AWSServiceRoleForAmazonEMRServerless*'
             Condition:
               StringEquals:
-                iam:AWSServiceName: emr-serverless.amazonaws.com
+                iam:AWSServiceName: ops.emr-serverless.amazonaws.com
           - Effect: Allow
             Action: s3:CreateBucket
             Resource: 'arn:aws:s3:::creditstress-run-*'
