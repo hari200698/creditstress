@@ -1,0 +1,22 @@
+{
+  "benchmark": "1",
+  "model": "319d6a2a5149",
+  "candidate": "3",
+  "candidate_model": "319d6a2a5149",
+  "test": {
+    "rows": 283024,
+    "auc": 0.6828373201159786,
+    "brier": 0.1204297079698494,
+    "predicted": 0.14158936909909237,
+    "observed": 0.14886016733563232
+  },
+  "run_status": "FINISHED",
+  "verified_rows": {
+    "2015": 283024,
+    "2016": 323453,
+    "2017": 320108,
+    "2018": 344020
+  },
+  "restored": "1",
+  "same_model_replay": true
+}
