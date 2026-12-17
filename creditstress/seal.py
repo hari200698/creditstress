@@ -11,6 +11,18 @@ def checksum(path):
     return hashlib.sha256(data).hexdigest()
 
 
+def in_repository():
+    """True when this folder sits inside the full repository, whatever the folder is called."""
+    parent = Path("..")
+    return all((parent / name).exists() for name in
+               (".github/workflows/checks.yml", "README.md", "METHODS.md", "infra/main.tf"))
+
+
+def mismatches(manifest):
+    current = inventory()
+    return sorted(k for k in set(manifest) | set(current) if manifest.get(k) != current.get(k))
+
+
 def inventory():
     patterns = ["*.py","*.txt","Dockerfile","*.sql","*.json","unemployment.csv",
                 "runs/real/*.json","study/*.json","study/*.ubj","evidence/*.json",
@@ -18,7 +30,7 @@ def inventory():
                 "../infra/access.yaml","../infra/test_access.py","../.github/workflows/*.yml",
                 "../RUNNING.md","../README.md","../METHODS.md","../PLATFORM.md","../REVIEW.md"]
     return {p.as_posix():checksum(p) for pattern in patterns for p in sorted(Path(".").glob(pattern))
-            if p.name != "manifest.json" and (p.parts[0] != ".." or Path("../creditstress").resolve()==Path.cwd())}
+            if p.name != "manifest.json" and (p.parts[0] != ".." or in_repository())}
 
 
 if __name__ == "__main__":

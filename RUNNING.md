@@ -33,6 +33,6 @@ Run python decision.py and python review.py for two offline HTML reports. The Gi
 
 The odds scenarios in comparison.json also vary the shortfall fraction by five percentage points each way. The archived unemployment series is unused.
 
-The local HTTP demo has a ten-second socket timeout. It rejects amounts over $40,000, incomes over $61 million, DTI above 999 and inquiry counts above 33 or nonintegral. These are input checks for this dataset. Do not expose the development server publicly. The API has no authentication or concurrency quota.
+The local HTTP demo has a ten-second socket timeout. It rejects amounts over $40,000, incomes over $61 million, DTI above 999 and inquiry counts above 33 or nonintegral. These are input checks for this dataset. When runs/real/bounds.json is present (written by `python bounds.py ARCHIVE runs/real`), the API also rejects any value outside the range observed across eligible 2007–2018 loans. The server handles at most 32 connections at once and answers further connections with HTTP 503. Do not expose the development server publicly. The API has no authentication.
 
 The static PSI reference diagnoses accumulated change. For 2017 and 2018 the training report also compares each year to the prior year with the original bin boundaries. Both triggered interest rate drift. DTI remained different from 2007-09 but did not cross the year-over-year threshold. Neither comparison establishes reduced predictive accuracy.

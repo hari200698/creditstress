@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from risk import FIELDS, features, read, fit, metrics, score, sigmoid, distribution
+from risk import FIELDS, features, read, fit, metrics, score, sigmoid, distribution, evaluation_fingerprint
 from audit import shortfall
 from reassessment import RATE, split
 
@@ -41,7 +41,7 @@ def train_revision(d, end, price_only=False):
     m["version"] = hashlib.sha256(json.dumps(m,sort_keys=True).encode()).hexdigest()[:12]
     test = metrics(te.bad.to_numpy(),score(m,te))
     baseline = float(np.mean((te.bad-tr.bad.mean())**2))
-    fingerprint = hashlib.sha256(te[["id","bad"]+FIELDS].to_csv(index=False,lineterminator="\n").encode()).hexdigest()
+    fingerprint = evaluation_fingerprint(te, te.bad)
     report = dict(source=m["source"], version=m["version"], train_rows=len(tr), end=end,
                   evaluation=fingerprint,test=test,constant_brier=baseline,
                   passed=test["auc"]>0.5 and test["brier"]<baseline)
@@ -51,19 +51,23 @@ def train_revision(d, end, price_only=False):
 def evaluate(raw):
     d = prepare(raw)
     candidates = {}
-    for year in (2009,2010):
-        m,report = train_revision(d,year)
+    for year in (2009, 2010):
+        _, report = train_revision(d, year)
         candidates[year] = report
-    g = d[d.year==2015]
-    p = score(m,g)
+    # Scenarios apply to the original served model, so the baseline equals the $303.50M forecast.
+    base = json.loads(Path("runs/real/model.json").read_text())
+    g = d[d.year == 2015]
+    p = score(base, g)
     scenarios = []
-    for odds in (1,1.5,2):
-        q = sigmoid(np.log(p/(1-p))+np.log(odds))
-        for shift in (-0.05,0,0.05):
-            fraction = float(np.clip(m["severity"]+shift,0,1))
-            scenarios.append(dict(odds_multiplier=odds,shortfall_fraction=fraction,
+    for odds in (1, 1.5, 2):
+        q = sigmoid(np.log(p / (1 - p)) + np.log(odds))
+        for shift in (-0.05, 0, 0.05):
+            fraction = float(np.clip(base["severity"] + shift, 0, 1))
+            scenarios.append(dict(odds_multiplier=odds, shortfall_fraction=fraction,
                                   loss_proxy=float(q @ g.funded_amnt * fraction)))
-    Path("comparison.json").write_text(json.dumps(dict(candidates=candidates,sensitivity=scenarios),indent=2))
+    result = dict(candidates=candidates,
+                  sensitivity=dict(model=base["version"], loans=len(g), scenarios=scenarios))
+    Path("comparison.json").write_text(json.dumps(result, indent=2, allow_nan=False))
     print(candidates)
 
 

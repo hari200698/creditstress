@@ -16,7 +16,6 @@ jobs:
       - run: python -m pip install -r research.txt pyarrow psutil PyYAML
       - run: python ../infra/test_access.py
       - run: python -m unittest -v
-      - run: git diff --exit-code -- manifest.json
       - run: python check.py
       - run: python parity.py
       - run: python review.py

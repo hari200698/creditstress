@@ -8,7 +8,7 @@ import pandas as pd
 import numpy as np
 import time
 from serve import service
-from risk import score, monitor, train
+from risk import score, monitor, train, read
 from ingest import digest
 from bench import files
 
@@ -42,6 +42,7 @@ def gate(candidate, base):
     a, b = candidate["test"], base["test"]
     return (
         candidate["passed"] is True
+        and candidate.get("evaluation") is not None
         and candidate.get("evaluation") == base.get("evaluation")
         and a["rows"] == b["rows"]
         and a["brier"] <= b["brier"] + 1e-10
@@ -74,18 +75,27 @@ def select(c, version, rollback=False):
     return m["version"]
 
 
-def rebuild(c, archive):
-    # The accepted snapshot is frozen. Compare only like-for-like records.
-    if (
+def rebuild(c, archive, end=None):
+    """Without end: rebuild the original artifact from the original archive.
+    With end: fit the six-input model on loans through that year and evaluate it
+    on the same 2015 cohort, so a model with different weights can be released."""
+    if end is None and (
         digest(archive)
         != json.loads(Path("evidence/source.json").read_text())["sha256"]
     ):
         raise ValueError("Expected the original evaluation archive")
     eid = c.get_experiment_by_name("CreditStress-36m").experiment_id
-    rid = c.create_run(eid, run_name="retrain-36m").info.run_id
+    rid = c.create_run(eid, run_name="retrain-36m" if end is None else f"retrain-through-{end}").info.run_id
     try:
         with tempfile.TemporaryDirectory() as tmp:
-            report = train(archive, tmp)
+            if end is None:
+                report = train(archive, tmp)
+            else:
+                from compare import prepare, train_revision
+
+                model, report = train_revision(prepare(read(archive, extra=["last_pymnt_d"])), end)
+                for name, obj in [("model", model), ("report", report)]:
+                    Path(tmp, name + ".json").write_text(json.dumps(obj, indent=2, allow_nan=False))
             for k, v in report["test"].items():
                 c.log_metric(rid, k, float(v))
             c.log_artifacts(rid, tmp, "bundle")
@@ -153,6 +163,7 @@ if __name__ == "__main__":
         choices=["initialize", "retrain", "rollback", "batch", "serve", "schedule"],
     )
     p.add_argument("input", nargs="?", type=Path)
+    p.add_argument("--end", type=int, help="retrain only: last training issuance year (2009 or 2010)")
     args = p.parse_args()
     c = client()
     aliases = c.get_registered_model(NAME).aliases
@@ -160,7 +171,7 @@ if __name__ == "__main__":
         if "active" not in aliases:
             select(c, aliases["benchmark"])
     elif args.action == "retrain":
-        rebuild(c, args.input)
+        rebuild(c, args.input, args.end)
     elif args.action == "rollback":
         print(select(c, aliases["previous"], True))
     elif args.action == "batch":

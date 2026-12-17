@@ -44,7 +44,7 @@ The importer streams the ZIP in chunks, strips known nonloan lines, and caches t
 
 Run the registry checks in the separate Python 3.12 research environment. The Python 3.11 environment above is for the Spark worker compatibility test.
 
-[Distinct model check](creditstress/evidence/registry-check.json) uses an isolated MLflow model name. Run `python registry_check.py /path/to/archive.zip`. The price-only baseline and six-input candidate used 6,514 training loans. All 283,024 scores changed on promotion. The next candidate used 14,960 training loans and improved ranking, but failed the Brier and calibration checks. The test restored every baseline prediction. The gate checks a fingerprint of evaluation IDs, features and labels on these revisions. This is a release simulation on an already examined cohort.
+[Distinct model check](creditstress/evidence/registry-check.json) uses an isolated MLflow model name. Run `python registry_check.py /path/to/archive.zip`. The price-only baseline and six-input candidate used 6,514 training loans. All 283,024 scores changed on promotion. The next candidate used 14,960 training loans and improved ranking, but failed the Brier and calibration checks. The test restored every baseline prediction. The gate checks a fingerprint of evaluation IDs, features and labels on these revisions. This is a release simulation on an already examined cohort. The same path is available in the main registry with `python lifecycle.py retrain /path/to/archive.zip --end 2010`. Every release report carries the evaluation fingerprint, and the gate refuses a report without one.
 
 ### Original reproducibility check
 

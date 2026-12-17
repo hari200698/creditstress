@@ -32,10 +32,11 @@ def analyze(d, x, year, include):
     te = d[(d.year == year) & ~d.outside]
     a, b = x.loc[tr.index], x.loc[te.index]
     y, z = tr.bad.to_numpy(), te.bad.to_numpy()
-    pd_results = {}
+    pd_results, probabilities = {}, {}
     for key, cols in [('rate', ['int_rate']), ('without_rate', [k for k in FIELDS if k != 'int_rate']), ('core', FIELDS)]:
-        p = estimate(a, b, cols, y, RATE * len(y))
-        pd_results[key] = metrics(z, p)
+        probabilities[key] = estimate(a, b, cols, y, RATE * len(y))
+        pd_results[key] = metrics(z, probabilities[key])
+    p = probabilities['core']  # portfolio errors use the six-input charge-off model
     bad = tr[tr.bad == 1]
     u = a.loc[bad.index]
     weights = bad.funded_amnt.to_numpy()

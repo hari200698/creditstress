@@ -94,6 +94,18 @@ def score(model, df):
     return sigmoid(w[0] + x @ w[1:])
 
 
+def evaluation_fingerprint(frame, labels):
+    """SHA-256 of the evaluation cohort: IDs, outcome labels and the six inputs, sorted by ID."""
+    table = pd.DataFrame({"id": frame["id"].astype(str).to_numpy(),
+                          "bad": np.asarray(labels).astype(int)})
+    for k in FIELDS:
+        table[k] = frame[k].astype(float).to_numpy()
+    if table.id.duplicated().any():
+        raise ValueError("Duplicate evaluation IDs")
+    table = table.sort_values("id", kind="stable")
+    return hashlib.sha256(table.to_csv(index=False, lineterminator="\n").encode()).hexdigest()
+
+
 def metrics(y, p):
     n = y.sum()
     if n == 0 or n == len(y):
@@ -206,6 +218,7 @@ def train(path, out, fixture=False):
         prior = frame
     report = dict(
         versus_previous_year=changes,
+        evaluation=evaluation_fingerprint(te, te.target),
         source=m["source"],
         version=m["version"],
         eligible_term_year=initial,

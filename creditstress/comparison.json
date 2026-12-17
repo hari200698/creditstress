@@ -33,51 +33,55 @@
       "passed": true
     }
   },
-  "sensitivity": [
-    {
-      "odds_multiplier": 1,
-      "shortfall_fraction": 0.5120039072928871,
-      "loss_proxy": 211584103.22939637
-    },
-    {
-      "odds_multiplier": 1,
-      "shortfall_fraction": 0.5620039072928872,
-      "loss_proxy": 232246455.62706682
-    },
-    {
-      "odds_multiplier": 1,
-      "shortfall_fraction": 0.6120039072928872,
-      "loss_proxy": 252908808.02473727
-    },
-    {
-      "odds_multiplier": 1.5,
-      "shortfall_fraction": 0.5120039072928871,
-      "loss_proxy": 294422278.281572
-    },
-    {
-      "odds_multiplier": 1.5,
-      "shortfall_fraction": 0.5620039072928872,
-      "loss_proxy": 323174234.4764249
-    },
-    {
-      "odds_multiplier": 1.5,
-      "shortfall_fraction": 0.6120039072928872,
-      "loss_proxy": 351926190.67127776
-    },
-    {
-      "odds_multiplier": 2,
-      "shortfall_fraction": 0.5120039072928871,
-      "loss_proxy": 367052803.2876441
-    },
-    {
-      "odds_multiplier": 2,
-      "shortfall_fraction": 0.5620039072928872,
-      "loss_proxy": 402897530.06212896
-    },
-    {
-      "odds_multiplier": 2,
-      "shortfall_fraction": 0.6120039072928872,
-      "loss_proxy": 438742256.83661383
-    }
-  ]
+  "sensitivity": {
+    "model": "319d6a2a5149",
+    "loans": 283024,
+    "scenarios": [
+      {
+        "odds_multiplier": 1,
+        "shortfall_fraction": 0.5349293922096232,
+        "loss_proxy": 277558880.9982421
+      },
+      {
+        "odds_multiplier": 1,
+        "shortfall_fraction": 0.5849293922096233,
+        "loss_proxy": 303502387.2852807
+      },
+      {
+        "odds_multiplier": 1,
+        "shortfall_fraction": 0.6349293922096233,
+        "loss_proxy": 329445893.5723193
+      },
+      {
+        "odds_multiplier": 1.5,
+        "shortfall_fraction": 0.5349293922096232,
+        "loss_proxy": 383840699.7749627
+      },
+      {
+        "odds_multiplier": 1.5,
+        "shortfall_fraction": 0.5849293922096233,
+        "loss_proxy": 419718397.40805024
+      },
+      {
+        "odds_multiplier": 1.5,
+        "shortfall_fraction": 0.6349293922096233,
+        "loss_proxy": 455596095.0411378
+      },
+      {
+        "odds_multiplier": 2,
+        "shortfall_fraction": 0.5349293922096232,
+        "loss_proxy": 475532262.14681274
+      },
+      {
+        "odds_multiplier": 2,
+        "shortfall_fraction": 0.5849293922096233,
+        "loss_proxy": 519980395.77642506
+      },
+      {
+        "odds_multiplier": 2,
+        "shortfall_fraction": 0.6349293922096233,
+        "loss_proxy": 564428529.4060374
+      }
+    ]
+  }
 }

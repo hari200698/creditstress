@@ -31,9 +31,14 @@ def record():
     results = json.loads(Path("study/results.json").read_text())
     model = json.loads(Path("runs/real/model.json").read_text())
     manifest = json.loads(Path("manifest.json").read_text())
-    for filename, sha in manifest.items():
-        if hashlib.sha256(Path(filename).read_bytes()).hexdigest() != sha:
-            raise ValueError("Manifest mismatch: " + filename)
+    from seal import mismatches
+
+    changed = mismatches(manifest)
+    if changed:
+        raise ValueError(
+            "Files differ from manifest.json (run from the creditstress folder of the full repository): "
+            + ", ".join(changed[:10])
+        )
     fingerprint = hashlib.sha256(Path("manifest.json").read_bytes()).hexdigest()
 
     def log(name, params, metrics, files=()):
@@ -108,7 +113,8 @@ def record():
                 "manifest.json",
                 "audit.json",
                 "replay.json",
-            ],
+            ]
+            + [f for f in ["runs/real/bounds.json"] if Path(f).exists()],
             "benchmark",
         ),
         (

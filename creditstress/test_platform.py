@@ -35,6 +35,7 @@ def stub(client, ver):
         dict(version=str(ver)),
         dict(
             passed=True,
+            evaluation="cohort",
             test=dict(
                 rows=100,
                 auc=0.7,

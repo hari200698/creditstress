@@ -31,7 +31,15 @@ folds = results["folds"]
 original = load("audit.json")["original"]
 frozen = results["frozen"]["severity"]
 replay = load("replay.json")
-delta = frozen["constant"]["signed_error"] - frozen["xgb"]["signed_error"]
+smallest = min(folds, key=lambda yr: folds[yr]["training_chargeoffs"])
+constant_trees = [yr for yr, f in folds.items() if not any(f["mean_abs_shap"]["severity"].values())]
+tree_frozen_gain = abs(frozen["constant"]["signed_error"]) - abs(frozen["xgb"]["signed_error"])
+tree_rolling_wins = results["gates"]["xgb"]["dollar_wins"]
+headline = (
+    "A smaller loss error in 2015 didn’t hold up across vintages."
+    if tree_frozen_gain > 1 and tree_rolling_wins < len(folds) / 2
+    else "Severity models compared on the frozen 2015 cohort and four refits."
+)
 assert abs(original["estimated"] - frozen["constant"]["estimate"]) < 0.01
 
 
@@ -91,7 +99,7 @@ p{{max-width:780px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,mi
 svg{{width:100%;font:13px system-ui;fill:#173b54}}summary{{cursor:pointer;color:#006e65;font-weight:bold}}details{{margin:16px 0}}.item{{font-size:13px;margin:9px 0}}.item span{{display:inline-block;width:40%}}i{{display:inline-block;background:#00857b;height:10px}}
 @media print{{main{{padding:0}}body{{font-size:13px}}svg,table,.grid{{break-inside:avoid}}h2{{break-after:avoid}}}}
 </style></head><body><main><header><small>CREDITSTRESS &nbsp; / &nbsp; MODEL REVIEW &nbsp; · &nbsp; 36-MONTH LENDING CLUB LOANS</small></header>
-<h1>A smaller loss error in 2015 didn’t hold up across vintages.</h1>
+<h1>{headline}</h1>
 <p>The constant model is the reference. Compare the signed dollar errors below before deciding which model to investigate. The first column uses actual charge-offs. The second also includes charge-off forecasting error. Positive values indicate overestimation.</p>
 {table("Original rolling year|Model|Actual charge-offs|Forecast charge-offs", [[yr,labels[name],dollars(v['conditional_error']),dollars(v['signed_error'])] for yr,f in folds.items() for name,v in f['severity'].items()])}
 <p>These are the archived fixed-penalty comparisons. See study/reassessment.json for the revised training windows and scaled penalties.</p>
@@ -105,7 +113,7 @@ svg{{width:100%;font:13px system-ui;fill:#173b54}}summary{{cursor:pointer;color:
 <b>Estimated minus recorded principal shortfall ($ millions)</b>
 <p>■ Constant &nbsp; <strong style="color:#00857b">■ Fractional logit</strong> &nbsp; <strong style="color:#b85825">■ XGBoost</strong></p>
 {bars()}
-<p class="note">Negative means underestimated losses. In 2012, only 76 charge-offs were available for fitting. The tree effectively returned a constant.</p>
+<p class="note">Negative means underestimated losses. The smallest fit, {smallest}, had {folds[smallest]['training_chargeoffs']} training charge-offs. {("Severity trees with no splits, which return a constant: " + ", ".join(constant_trees) + ".") if constant_trees else ""}</p>
 <details><summary>Show weighted severity RMSE and sample sizes</summary>
 {table('Vintage|Train charge-offs|Test charge-offs|Constant|Fractional|Tree',[[y,f"{f['training_chargeoffs']:,}",f"{f['test_chargeoffs']:,}"]+[f"{v['weighted_rmse']:.5f}" for v in f['severity'].values()] for y,f in folds.items()])}
 <p>RMSE and MAE weight each charge-off by funded principal. The denominator is original principal. This differs from exposure at the date of default. The evidence file contains paired month-resampling intervals for the change in weighted squared error.</p></details></section>
@@ -115,7 +123,7 @@ svg{{width:100%;font:13px system-ui;fill:#173b54}}summary{{cursor:pointer;color:
 <div class="grid"><div><b>Charge-off tree</b>{explain('pd')}</div><div><b>Severity tree</b>{explain('severity')}</div></div>
 <p class="note">Mean absolute TreeSHAP contributions on the raw margin for 2,000 sampled 2015 loans. Additivity checked for both models. The issued rate reflects lender underwriting. Attribution describes the fitted trees and cannot establish causation.</p></section>
 <section><h2>04 &nbsp; Serving and limits</h2>
-<p>The local HTTP replay scored {replay['rows']:,} real records in {replay['score_calls']} batches. Maximum absolute deviation from offline probabilities was {replay['max_abs_pd_difference']:.2g}. The service also matched offline drift and shortfall calculations. This checks transport consistency because both paths use the same scoring implementation.</p>
+<p>The local HTTP replay scored {replay['rows']:,} real records in {replay['score_calls']} batches. Maximum absolute deviation from offline probabilities was {replay['max_abs_pd_difference']:.2g}. The service also matched offline drift and shortfall calculations. Probabilities were checked against a separately written scoring equation. Drift and shortfall checks still share the monitoring code.</p>
 <p>Research use only. The data contain accepted loans, final statuses and recoveries as of a snapshot. The original comparison uses hindsight. The rolling screens cannot guarantee historical label availability. Use dated recoveries and an unseen subsequent cohort before applying these estimates to financial decisions.</p></section>
 <footer><small>MODEL {replay['version']} &nbsp; / &nbsp; LOCAL RESEARCH BUILD</small></footer></main></body></html>"""
 Path("CreditStress-Decision.html").write_text(page, encoding="utf-8")

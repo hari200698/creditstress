@@ -10,7 +10,7 @@ Does borrower-specific severity improve portfolio loss estimates after holding t
 
 For a charged-off loan, fractional shortfall equals max(funded principal − principal repaid − reported recoveries, 0) / funded principal. This uses original principal, not exposure at the time of charge-off. Interest, fees, recovery timing and discounting are omitted. Recoveries are a snapshot and can arrive later. The conditional severity target is undefined for fully paid loans. Their portfolio shortfall is zero.
 
-The expected portfolio shortfall proxy sums funded principal × charge-off probability × conditional shortfall fraction. Conditional RMSE and MAE are calculated only on charged-off loans and weighted by funded principal. Dollar errors are predicted minus recorded. Absolute dollar error determines which estimate is closer.
+The expected portfolio shortfall proxy sums funded principal × charge-off probability × conditional shortfall fraction. Conditional RMSE and MAE are calculated only on charged-off loans and weighted by funded principal. Dollar errors are predicted minus recorded. Three measures are reported separately: weighted RMSE on charged-off loans, conditional dollar error using actual charge-offs, and portfolio dollar error using predicted probabilities. The archived screening rules below ranked models by absolute portfolio error. The revised analysis applies no single ranking rule.
 
 ## Revised analysis
 
@@ -49,4 +49,4 @@ For each severity comparison resample 12 origination months with replacement 5,0
 
 ## Boundaries
 
-The scenarios in comparison.json vary charge-off odds and the shortfall fraction and are separate from the challenger tests. They do not estimate a causal response. A serious next study would use longitudinal payment histories, dated delinquency and recovery events, historical releases of macroeconomic data and new vintages.
+The scenarios in comparison.json apply to the original served model on the 2015 cohort, so the unshocked baseline equals the original forecast. They vary charge-off odds and the shortfall fraction and are separate from the challenger tests. They do not estimate a causal response. A serious next study would use longitudinal payment histories, dated delinquency and recovery events, historical releases of macroeconomic data and new vintages.
