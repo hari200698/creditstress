@@ -56,6 +56,14 @@ I also ran [an end-to-end check](creditstress/evidence/lifecycle.json) against t
 
 To repeat from the creditstress directory with the benchmark active, run `python verify_lifecycle.py /path/to/archive.zip ../../lake`. This adds a registry revision, updates candidate and previous aliases, restores the active benchmark and writes the aggregate verification results. Use a dedicated local registry with no concurrent writers.
 
+## Scoring individual loans on EMR Serverless
+
+I reran the cloud check with 1,270,605 individual rows. Each year partition contained six numeric issuance features in shuffled order. I excluded IDs, labels, payments and recoveries. Removing IDs does not guarantee anonymity. The protected S3 bucket held the inputs only during the run. Do not upload data without appropriate rights.
+
+Spark calculated log transforms, standardization, the linear predictor and a bounded sigmoid for each loan. It then aggregated counts, mean probability and the requested-amount shortfall proxy by year. The [AWS receipt](creditstress/evidence/aws-rows.json) records Athena results in that order following the year. The independent local equation matched all four counts exactly and the annual floating-point outputs within 1e-10 relative and 1e-12 absolute tolerance. Only aggregates were reconciled across environments. This is separate from per-row validation on the local Spark and HTTP paths.
+
+EMR reported 0.066 vCPU-hours. Athena scanned 226 bytes of summary data. Terraform destroyed eight resources and the state check was empty. The temporary access stack is managed separately. The local launcher `python aws_check.py ../../lake/features --live` now sends individual feature rows. It creates billable resources and requires an authorized AWS account and data transfer.
+
 ## First cloud check with grouped scores
 
 I ran the aggregation on EMR Serverless using grouped scores and principal totals for 1,270,605 loans. I rounded the model logits locally before grouping. Spark converted each rounded logit back to a probability. Athena read the resulting Parquet file through Glue.

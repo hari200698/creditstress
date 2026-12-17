@@ -44,6 +44,8 @@ Issued interest rate alone reached 0.6784 AUC against 0.6844 for all six feature
 
 [Execution notes](PLATFORM.md) cover Spark SQL, Python, NumPy, HTTP and a Pandas UDF. The local registry test promoted a different set of coefficients, rejected a later candidate and verified rollback across 283,024 predictions. The Docker service remains pinned to the original model.
 
+I scored 1,270,605 individual rows with Spark SQL on EMR Serverless. The [four annual summaries read by Athena](creditstress/evidence/aws-rows.json) matched an independent local calculation. The earlier grouped-score experiment is documented separately.
+
 ## Running it
 
 The notebook has saved outputs and runs from the aggregate files in this repo. No Kaggle download is needed to inspect the results. I used Python 3.12.

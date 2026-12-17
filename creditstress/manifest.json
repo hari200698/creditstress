@@ -1,8 +1,8 @@
 {
   "../.github/workflows/checks.yml": "d384071eb52724420b11905da5ab796deeeaae0d600cd0a2698fe91a7a8b8f41",
   "../METHODS.md": "d6f897acf088ac68fe76399518826a35799dfcc6febf8941de46797da64bd93d",
-  "../PLATFORM.md": "8bf95f9f6a7cfb4ba81b86b3c1be23c05b83de2ed32a0a8da3ff0ba231eedef4",
-  "../README.md": "f03288d6a715897a42c667c651679a563a6ba74c8e4c255e32b19f98ff875fc4",
+  "../PLATFORM.md": "50d680d7cb8476208575e8928203f74a5fa431a243487a71c87d74f866562935",
+  "../README.md": "34242bda7c537c3cc92457459f9263801196a4096f9e862d96265cb625b3d6af",
   "../REVIEW.md": "05fce460e1de3fbe99816c579accbd26743e73649ccf4a9ab802c14d0cf384f4",
   "../RUNNING.md": "b18dac3304277391b9cba8ef8d58feff16677a957e07f486317ca0c37c1522fe",
   "../infra/access.yaml": "d990d47667336dc8755b1ee6e713ce689261ce8d0e255a1d8b87419c78601c51",
@@ -23,6 +23,7 @@
   "compare.py": "6ebe87e49c081b09830da52d5c90b09fe57b09822ccfd6db81dfff0243c59667",
   "comparison.json": "58bae2b17cb0caaf523c281bd1cf265eb01a9d626a1b45566f37d8fae769713c",
   "decision.py": "1c55cbb3ab5cce118a93197aef4e98c8607dfd51946df26b88c0df7a412a631a",
+  "evidence/aws-rows.json": "d22f1694425f63ff37ba9b95c7d264f199eb2f22effe2cc241e3457b551fc7de",
   "evidence/aws.json": "069dcd149e840a7410e930bac2453073d8685f5963aebb5e042f04bd031a84d6",
   "evidence/cloud-local.json": "cd5127112739504e179a2071bc423234e729cc7ed99fe387331f3e731e9519c0",
   "evidence/ingest.json": "f7f3ada9010d205e337c9297bc7cbce25b2d2afeb88b984a0c867b3e90f8774b",
