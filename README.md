@@ -6,7 +6,9 @@ I used Lending Club data to look at a question that came up while checking my fi
 
 ## Scoring the same loans five ways
 
-[Benchmark and execution notes](PLATFORM.md) compare Python, NumPy, HTTP, Spark SQL and a Pandas UDF. Spark SQL was 7.87× faster than the UDF on the largest local batch. NumPy was fastest overall.
+[Benchmark and execution notes](PLATFORM.md) compare Python, NumPy, HTTP, Spark SQL and a Pandas UDF. Spark SQL was 7.87x faster than the UDF on the largest local batch. NumPy was fastest overall.
+
+I also checked the annual results on AWS. An EMR Serverless job aggregated grouped scores for 1,270,605 loans. [Athena results](creditstress/evidence/aws.json) matched the local counts, mean probabilities and loss estimates for all four years.
 
 ## Where the estimate went wrong
 
