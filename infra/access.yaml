@@ -93,3 +93,6 @@ Resources:
               - !Sub 'arn:aws:glue:us-east-1:${AWS::AccountId}:catalog'
               - !Sub 'arn:aws:glue:us-east-1:${AWS::AccountId}:database/creditstress_run_*'
               - !Sub 'arn:aws:glue:us-east-1:${AWS::AccountId}:table/creditstress_run_*/*'
+          - Effect: Allow
+            Action: glue:DeleteDatabase
+            Resource: !Sub 'arn:aws:glue:us-east-1:${AWS::AccountId}:userDefinedFunction/creditstress_run_*/*'

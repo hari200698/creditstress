@@ -24,6 +24,9 @@ def test_access():
     service = 'ops.emr-serverless.amazonaws.com'
     assert linked['Condition']['StringEquals']['iam:AWSServiceName'] == service
     assert linked['Resource'] == f'arn:aws:iam::{acct}:role/aws-service-role/{service}/AWSServiceRoleForAmazonEMRServerless*'
+    assert any(item['Action']=='glue:DeleteDatabase' and
+               item['Resource']==f'arn:aws:glue:us-east-1:{acct}:userDefinedFunction/creditstress_run_*/*'
+               for item in policy['Statement'])
     role=resources['Spark']['Properties']
     assert len(json.dumps(role['Policies'],separators=(',',':')))<=10240
     arns=re.findall(r'arn:aws:[^" ]+',json.dumps(resources))
