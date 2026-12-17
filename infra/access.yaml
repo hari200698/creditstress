@@ -35,9 +35,8 @@ Resources:
                   StringEquals:
                     s3:ResourceAccount: !Ref AWS::AccountId
   Runner:
-    Type: AWS::IAM::Policy
+    Type: AWS::IAM::ManagedPolicy
     Properties:
-      PolicyName: CreditStressTemporaryRun
       Users: [creditstress-runner]
       PolicyDocument:
         Version: '2012-10-17'
