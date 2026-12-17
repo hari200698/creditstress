@@ -36,6 +36,10 @@ The controller checks schema and artifact identity, AUC, Brier score, calibratio
 
 ## Cloud check
 
-Local Spark verified the cloud aggregation for four vintages. No live AWS result is claimed. The proposed EMR job takes bins of rounded scores and principal totals, not borrower IDs. Compute probability from each rounded logit, sum weighted losses, and compare the four Athena rows with locally computed totals. The rounding effect is recorded in [the local result](creditstress/evidence/cloud-local.json). This tests cloud batch aggregation, not cloud model training.
+I ran the aggregation on EMR Serverless using grouped scores and principal totals for 1,270,605 loans. I rounded the model logits locally before grouping. Spark converted each rounded logit back to a probability. Athena read the resulting Parquet file through Glue.
+
+For each year from 2015 through 2018, loan counts matched exactly. Mean probability and the loss proxy matched the local calculation within a relative tolerance of 1e-10 and an absolute tolerance of 1e-12. Both calculations use the rounded inputs. The [local comparison](creditstress/evidence/cloud-local.json) measures the separate effect of rounding.
+
+The [AWS results](creditstress/evidence/aws.json) list year, loan count, mean probability and loss proxy in that order. EMR reported 0.064 vCPU-hours. Athena scanned 232 bytes for the four summary rows. Terraform removed all eight resources and reported empty state. Model training and the five-way speed comparison ran locally.
 
 The Terraform files define a temporary private bucket, a capped EMR Serverless application, a Glue table and an Athena workgroup. The separate access.yaml template creates temporary permissions for creditstress-runner and a service role. It requires account-owner review. Use a dedicated account without unrelated resources matching the project prefixes. The AWS runner requires an authenticated creditstress profile, AWS CLI v2 and Terraform on PATH. It refuses root, creates fresh state, submits one job with a 10-minute timeout, and attempts teardown in a finally block. A hard interruption may require manual teardown using terraform -chdir=tracking/aws-RUN_ID destroy in the printed state directory. Remove the separately created access stack after teardown. These controls do not guarantee a billing cap.
