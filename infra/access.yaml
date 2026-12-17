@@ -1,0 +1,96 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Temporary CreditStress permissions for one IAM user in us-east-1. Delete after Terraform teardown.
+Resources:
+  Spark:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: CreditStressSpark
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: emr-serverless.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+              ArnLike:
+                aws:SourceArn: !Sub 'arn:aws:emr-serverless:us-east-1:${AWS::AccountId}:/applications/*'
+      Policies:
+        - PolicyName: JobFiles
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [s3:GetBucketLocation, s3:ListBucket, s3:ListBucketMultipartUploads, s3:GetObject]
+                Resource: ['arn:aws:s3:::creditstress-run-*']
+                Condition:
+                  StringEquals:
+                    s3:ResourceAccount: !Ref AWS::AccountId
+              - Effect: Allow
+                Action: [s3:PutObject, s3:DeleteObject, s3:AbortMultipartUpload, s3:ListMultipartUploadParts]
+                Resource: ['arn:aws:s3:::creditstress-run-*/output/*','arn:aws:s3:::creditstress-run-*/logs/*']
+                Condition:
+                  StringEquals:
+                    s3:ResourceAccount: !Ref AWS::AccountId
+  Runner:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: CreditStressTemporaryRun
+      Users: [creditstress-runner]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: iam:PassRole
+            Resource: !GetAtt Spark.Arn
+            Condition:
+              StringEquals:
+                iam:PassedToService: emr-serverless.amazonaws.com
+          - Effect: Allow
+            Action: iam:CreateServiceLinkedRole
+            Resource: !Sub 'arn:aws:iam::${AWS::AccountId}:role/aws-service-role/emr-serverless.amazonaws.com/AWSServiceRoleForAmazonEMRServerless*'
+            Condition:
+              StringEquals:
+                iam:AWSServiceName: emr-serverless.amazonaws.com
+          - Effect: Allow
+            Action: s3:CreateBucket
+            Resource: 'arn:aws:s3:::creditstress-run-*'
+            Condition:
+              StringEquals:
+                aws:RequestedRegion: us-east-1
+          - Effect: Allow
+            Action: [s3:GetBucket*, s3:ListBucket*, s3:GetObject*, s3:GetEncryptionConfiguration, s3:GetLifecycleConfiguration, s3:GetReplicationConfiguration, s3:PutBucketPublicAccessBlock, s3:PutBucketTagging, s3:PutEncryptionConfiguration, s3:PutLifecycleConfiguration, s3:PutObject, s3:DeleteObject*, s3:DeleteBucket, s3:AbortMultipartUpload, s3:ListMultipartUploadParts, s3:TagResource, s3:UntagResource, s3:ListTagsForResource]
+            Resource: ['arn:aws:s3:::creditstress-run-*', !Sub 'arn:aws:s3:us-east-1:${AWS::AccountId}:bucket/creditstress-run-*']
+            Condition:
+              StringEquals:
+                aws:ResourceAccount: !Ref AWS::AccountId
+          - Effect: Allow
+            Action: emr-serverless:CreateApplication
+            Resource: '*'
+            Condition:
+              StringEquals:
+                aws:RequestTag/Project: CreditStress
+                aws:RequestedRegion: us-east-1
+          - Effect: Allow
+            Action: [emr-serverless:GetApplication, emr-serverless:StopApplication, emr-serverless:DeleteApplication, emr-serverless:StartJobRun, emr-serverless:GetJobRun, emr-serverless:CancelJobRun]
+            Resource: !Sub 'arn:aws:emr-serverless:us-east-1:${AWS::AccountId}:/applications/*'
+            Condition:
+              StringEquals:
+                aws:ResourceTag/Project: CreditStress
+          - Effect: Allow
+            Action: [emr-serverless:ListTagsForResource, emr-serverless:TagResource]
+            Resource: !Sub 'arn:aws:emr-serverless:us-east-1:${AWS::AccountId}:/applications/*'
+            Condition:
+              StringEqualsIfExists:
+                aws:RequestTag/Project: CreditStress
+          - Effect: Allow
+            Action: [athena:CreateWorkGroup, athena:GetWorkGroup, athena:DeleteWorkGroup, athena:ListTagsForResource, athena:TagResource, athena:StartQueryExecution, athena:GetQueryExecution, athena:GetQueryResults, athena:StopQueryExecution, athena:ListNamedQueries, athena:ListPreparedStatements]
+            Resource: !Sub 'arn:aws:athena:us-east-1:${AWS::AccountId}:workgroup/creditstress-run-*'
+          - Effect: Allow
+            Action: [glue:CreateDatabase, glue:DeleteDatabase, glue:GetDatabase, glue:CreateTable, glue:DeleteTable, glue:GetTable, glue:GetTables, glue:GetPartitions, glue:GetTags, glue:TagResource]
+            Resource:
+              - !Sub 'arn:aws:glue:us-east-1:${AWS::AccountId}:catalog'
+              - !Sub 'arn:aws:glue:us-east-1:${AWS::AccountId}:database/creditstress_run_*'
+              - !Sub 'arn:aws:glue:us-east-1:${AWS::AccountId}:table/creditstress_run_*/*'

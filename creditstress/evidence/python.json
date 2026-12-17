@@ -1,0 +1,128 @@
+{
+  "version": "319d6a2a5149",
+  "runtime": "3.11.15",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "measurements": [
+    {
+      "method": "scalar",
+      "rows": 10000,
+      "seconds": [
+        0.014444700005697086,
+        0.01430329997674562,
+        0.014232899993658066
+      ],
+      "median_rows_s": 699139,
+      "peak_driver_mib": 298.2,
+      "max_abs_error": 1.6653345369377348e-16
+    },
+    {
+      "method": "numpy",
+      "rows": 10000,
+      "seconds": [
+        0.0007048999832477421,
+        0.000679899996612221,
+        0.000598000013269484
+      ],
+      "median_rows_s": 14708045,
+      "peak_driver_mib": 298.7,
+      "max_abs_error": 0.0
+    },
+    {
+      "method": "rest_10000",
+      "rows": 10000,
+      "seconds": [
+        0.052960499975597486,
+        0.07398419998935424,
+        0.06697990000247955
+      ],
+      "median_rows_s": 149299,
+      "peak_driver_mib": 310.5,
+      "max_abs_error": 0.0
+    },
+    {
+      "method": "scalar",
+      "rows": 100000,
+      "seconds": [
+        0.1313981999992393,
+        0.13239680000697263,
+        0.13040739999269135
+      ],
+      "median_rows_s": 761045,
+      "peak_driver_mib": 317.6,
+      "max_abs_error": 2.220446049250313e-16
+    },
+    {
+      "method": "numpy",
+      "rows": 100000,
+      "seconds": [
+        0.014567500009434298,
+        0.012719999998807907,
+        0.013632799993501976
+      ],
+      "median_rows_s": 7335250,
+      "peak_driver_mib": 312.8,
+      "max_abs_error": 0.0
+    },
+    {
+      "method": "rest_10000",
+      "rows": 100000,
+      "seconds": [
+        0.5955631000106223,
+        0.5952992999809794,
+        0.6236215999815613
+      ],
+      "median_rows_s": 167908,
+      "peak_driver_mib": 321.6,
+      "max_abs_error": 0.0
+    },
+    {
+      "method": "rest_1000",
+      "rows": 100000,
+      "seconds": [
+        1.4038966000080109,
+        1.2726135999837425,
+        1.2534645000123419
+      ],
+      "median_rows_s": 78578,
+      "peak_driver_mib": 318.2,
+      "max_abs_error": 0.0
+    },
+    {
+      "method": "scalar",
+      "rows": 1270605,
+      "seconds": [
+        1.6180270000186283,
+        1.5505211999989115,
+        1.8015656000061426
+      ],
+      "median_rows_s": 785280,
+      "peak_driver_mib": 464.2,
+      "max_abs_error": 2.7755575615628914e-16
+    },
+    {
+      "method": "numpy",
+      "rows": 1270605,
+      "seconds": [
+        0.18003570000291802,
+        0.1693096999952104,
+        0.16345130000263453
+      ],
+      "median_rows_s": 7504620,
+      "peak_driver_mib": 504.3,
+      "max_abs_error": 0.0
+    },
+    {
+      "method": "rest_10000",
+      "rows": 1270605,
+      "seconds": [
+        8.164353300002404,
+        7.759772999997949,
+        7.488372599997092
+      ],
+      "median_rows_s": 163743,
+      "peak_driver_mib": 455.8,
+      "max_abs_error": 0.0
+    }
+  ]
+}

@@ -4,6 +4,10 @@ I used Lending Club data to look at a question that came up while checking my fi
 
 [Read the notebook](notebooks/where_the_loss_estimate_went_wrong.ipynb) · [Data and methods](METHODS.md) · [Backtest code](creditstress/audit.py)
 
+## Scoring the same loans five ways
+
+[Benchmark and execution notes](PLATFORM.md) compare Python, NumPy, HTTP, Spark SQL and a Pandas UDF. Spark SQL was 7.87� faster than the UDF on the largest local batch. NumPy was fastest overall.
+
 ## Where the estimate went wrong
 
 For 283,024 loans issued in 2015, I predicted a 14.16% charge-off rate. The actual rate was 14.89%. I expected the model to underestimate losses too.
@@ -49,7 +53,7 @@ To run the tests and compare the local HTTP service with offline scoring, start 
 
 ~~~sh
 cd creditstress
-python -m pip install -r research.txt
+python -m pip install -r research.txt pyarrow psutil
 python -m unittest -v
 python parity.py
 ~~~

@@ -1,0 +1,80 @@
+{
+  "version": "319d6a2a5149",
+  "runtime": "3.11.15",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "measurements": [
+    {
+      "method": "spark_sql",
+      "rows": 10000,
+      "seconds": [
+        0.1758065999893006,
+        0.12884800002211705,
+        0.15304859998286702
+      ],
+      "median_rows_s": 65339,
+      "peak_driver_mib": 299.7,
+      "max_abs_error": 2.7755575615628914e-16
+    },
+    {
+      "method": "pandas_udf",
+      "rows": 10000,
+      "seconds": [
+        7.721917599992594,
+        6.275893200014252,
+        6.803609299997333
+      ],
+      "median_rows_s": 1470,
+      "peak_driver_mib": 299.8,
+      "max_abs_error": 2.220446049250313e-16
+    },
+    {
+      "method": "spark_sql",
+      "rows": 100000,
+      "seconds": [
+        0.1913287999923341,
+        0.14959810001892038,
+        0.15405800001462922
+      ],
+      "median_rows_s": 649106,
+      "peak_driver_mib": 114.7,
+      "max_abs_error": 2.7755575615628914e-16
+    },
+    {
+      "method": "pandas_udf",
+      "rows": 100000,
+      "seconds": [
+        5.064232400007313,
+        4.928694500005804,
+        4.9755251000169665
+      ],
+      "median_rows_s": 20098,
+      "peak_driver_mib": 103.1,
+      "max_abs_error": 2.220446049250313e-16
+    },
+    {
+      "method": "spark_sql",
+      "rows": 1270605,
+      "seconds": [
+        0.6007716000021901,
+        0.44993499998236075,
+        0.7144794999912847
+      ],
+      "median_rows_s": 2114955,
+      "peak_driver_mib": 373.5,
+      "max_abs_error": 3.3306690738754696e-16
+    },
+    {
+      "method": "pandas_udf",
+      "rows": 1270605,
+      "seconds": [
+        5.58271539999987,
+        4.702243300009286,
+        4.727572400006466
+      ],
+      "median_rows_s": 268765,
+      "peak_driver_mib": 370.1,
+      "max_abs_error": 3.3306690738754696e-16
+    }
+  ]
+}

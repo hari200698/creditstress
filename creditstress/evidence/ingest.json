@@ -1,0 +1,10 @@
+{
+  "raw": 2260701,
+  "footer": 33,
+  "eligible": 1608719,
+  "accepted": 2260668,
+  "spark": "4.0.1",
+  "partitions": 12,
+  "verified": 1608719,
+  "replay": 1270605
+}

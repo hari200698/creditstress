@@ -8,3 +8,12 @@ __pycache__/
 *.pkl
 *.db
 .env
+.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars
+.cache/
+*.parquet
+artifacts/
+spark-warehouse/
+*.lock.info
