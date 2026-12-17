@@ -42,6 +42,7 @@ def gate(candidate, base):
     a, b = candidate["test"], base["test"]
     return (
         candidate["passed"] is True
+        and candidate.get("evaluation") == base.get("evaluation")
         and a["rows"] == b["rows"]
         and a["brier"] <= b["brier"] + 1e-10
         and a["auc"] >= b["auc"] - 1e-10

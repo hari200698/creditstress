@@ -7,8 +7,19 @@ import time
 from pathlib import Path
 from urllib.request import build_opener, ProxyHandler, Request
 import numpy as np
-from risk import FIELDS, read, score, monitor
+from risk import FIELDS, read, monitor
 from serve import service
+
+
+def independent(model, batch):
+    # Reconstruct the equation by named column, without the service feature pipeline.
+    margin = np.full(len(batch), model["weights"][0], dtype=float)
+    for i, key in enumerate(model["features"]):
+        values = batch[key].to_numpy(dtype=float)
+        if key in ("loan_amnt", "annual_inc"):
+            values = np.log1p(values)
+        margin += model["weights"][i+1] * ((values-model["mean"][i])/model["scale"][i])
+    return np.exp(-np.logaddexp(0, -np.clip(margin, -35, 35)))
 
 
 def replay(d):
@@ -28,11 +39,12 @@ def replay(d):
     client = build_opener(ProxyHandler({}))
     times = []
     largest = 0.0
+    monitors = 0
     checked = 0
     try:
         for start in range(0, len(frame), 10000):
             batch = frame.iloc[start : start + 10000]
-            expected = score(model, batch)
+            expected = independent(model, batch)
             body = json.dumps(batch.to_dict("records"), allow_nan=False).encode()
             for route in ("score", "monitor"):
                 t0 = time.perf_counter()
@@ -51,6 +63,7 @@ def replay(d):
                     )
                     largest = max(largest, float(np.max(abs(expected - result["pd"]))))
                 else:
+                    monitors += 1
                     ref = monitor(model, batch)
                     assert result["psi"] == ref["psi"] and result["rows"] == len(batch)
                     np.testing.assert_allclose(
@@ -64,7 +77,7 @@ def replay(d):
         version=model["version"],
         rows=checked,
         score_calls=len(times),
-        monitor_calls=len(times),
+        monitor_calls=monitors,
         max_abs_pd_difference=largest,
         p50_score_ms=float(np.median(times) * 1000),
         p95_score_ms=float(np.quantile(times, 0.95) * 1000),

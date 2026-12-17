@@ -4,43 +4,45 @@ I used Lending Club data to look at a question that came up while checking my fi
 
 [Read the notebook](notebooks/where_the_loss_estimate_went_wrong.ipynb) · [Data and methods](METHODS.md) · [Backtest code](creditstress/audit.py)
 
-## Scoring the same loans five ways
+## The 2015 estimate
 
-[Benchmark and execution notes](PLATFORM.md) compare Python, NumPy, HTTP, Spark SQL and a Pandas UDF. Spark SQL was 7.87x faster than the UDF on the largest local batch. NumPy was fastest overall.
+The original model predicted a 14.16% charge-off rate on 283,024 resolved, complete 36-month loans. The observed rate was 14.89%. The same frozen model overpredicted charge-offs in each year from 2010 through 2014. Of 283,173 loans issued in 2015, 147 were unresolved and two lacked complete inputs.
 
-I also checked the annual results on AWS. An EMR Serverless job aggregated grouped scores for 1,270,605 loans. [Athena results](creditstress/evidence/aws.json) matched the local counts, mean probabilities and loss estimates for all four years.
+![Charge-off rates and signed dollar errors by risk decile](notebooks/deciles.png)
 
-## Where the estimate went wrong
+The model underestimated shortfalls in the two highest-risk groups. The other eight groups more than offset them. The lowest decile had 6.2% predicted versus 3.9% observed charge-offs. In the highest decile the figures were 27.5% and 31.0%. The small portfolio-level charge-off error hides both misses. Here is what happens when I replace one assumption at a time.
 
-For 283,024 loans issued in 2015, I predicted a 14.16% charge-off rate. The actual rate was 14.89%. I expected the model to underestimate losses too.
+| Frozen 2015 calculation | Principal shortfall |
+|---|---:|
+| Original forecast | $303.50M |
+| Use actual charge-offs at the training shortfall fraction | $306.77M |
+| Use reported principal payments and recoveries | $266.90M |
 
-![Predicted and observed charge-offs by risk decile alongside the dollar error in each group](notebooks/deciles.png)
+Replacing charge-off predictions added $3.27M, about 1% of the forecast. Changing the fraction lost subtracted $39.87M. This decomposition depends on replacement order.
 
-The model underestimated losses in the two highest-risk groups. In the other eight groups, it overestimated them by enough to more than offset that difference.
+On charged-off loans the unpaid share of original principal fell from 64.16% in training to 58.52% in 2015. Recoveries capped at remaining principal rose from 5.67% to 7.63% of original principal. Together these figures explain the decline in shortfall from 58.49% to 50.89%. Payment timing, recovery windows and borrower mix can all affect these figures. The snapshot cannot isolate collections performance or measure exposure on the exact date of default.
 
-I went back to the calculation and changed one input at a time.
+## When two errors cancel
 
-| 2015 portfolio | Principal shortfall |
-| --- | ---: |
-| Model estimate | $303.50M |
-| Use the actual charge-offs and keep the original severity assumption | $306.77M |
-| Use the principal payments and recoveries in the data | $266.90M |
+I repeated the study with a fixed penalty per observation and a four-year training gap. The table shows **estimated minus observed shortfall**, in millions, for the revised 2015 refit. The original model above used a different cutoff and hindsight to choose its penalty.
 
-The biggest miss was **severity**, the share of funded principal lost on a loan that charged off. I had used 58.49% from the training data. The 2015 figure was 50.89%.
+| Shortfall model | Weighted RMSE on charge-offs | Using actual charge-offs | Using predicted probabilities |
+|---|---:|---:|---:|
+| Constant | 0.23338 | +$27.85M | −$34.68M |
+| Fractional logit | 0.23121 | +$30.22M | −$32.53M |
+| XGBoost | 0.23249 | +$23.85M | −$38.15M |
 
-## Did a more complicated model help?
+Fractional logit had the smallest individual error. XGBoost came closest in dollars on actual charge-offs. Both lagged the constant on individual error in the preceding two years. The 2012 tree made zero splits. I use the constant as a reference because it is easy to interpret. No single model won consistently.
 
-With the original charge-off predictions held fixed, XGBoost reduced the 2015 dollar error by $7.68M. I then refit the models for each year from 2012 through 2015. Each training set only included loans issued at least four years before the start of that year.
+The strongest sensitivity was the training population. The 2007–09 archive included 1,748 loans outside the credit policy, of which 1,719 passed the input filters. Their charge-off rate was 28.39%, versus 13.57% in the retained group. Including eligible out-of-policy loans across training years shrank the 2015 constant portfolio miss to −$4.08M while increasing its conditional error to +$36.00M. A smaller total error hid a worse estimate on charged-off loans.
 
-| Severity model | 2012 | 2013 | 2014 | 2015 |
-| --- | ---: | ---: | ---: | ---: |
-| Constant | $38.57M | $85.55M | $49.35M | $36.13M |
-| Fractional logit | $36.26M | $90.85M | $53.57M | $34.57M |
-| XGBoost | $38.57M | $89.55M | $50.51M | $40.65M |
+Issued interest rate alone reached 0.6784 AUC against 0.6844 for all six features. The same model without rate reached 0.6361. The results apply to accepted loans after pricing.
 
-These are absolute errors. The 2015 column uses a different training cutoff from the first experiment. I kept constant severity as my benchmark because the tree never beat it in the rolling comparisons.
+[Revised results](creditstress/study/reassessment.json) · [Original comparisons](creditstress/study/results.json) · [Review and limitations](REVIEW.md)
 
-The biggest limitation is the timing of the data. I can see how much was recovered by the end of the file, but I don't know how much had been recovered on each historical scoring date. I also used final 2014 outcomes when selecting the original model. I treat this as a retrospective study.
+## Scoring and validation
+
+[Execution notes](PLATFORM.md) cover Spark SQL, Python, NumPy, HTTP and a Pandas UDF. The local registry test promoted a different set of coefficients, rejected a later candidate and verified rollback across 283,024 predictions. The Docker service remains pinned to the original model.
 
 ## Running it
 
@@ -71,6 +73,10 @@ The rebuild fits the models, checks the saved results and records the experiment
 ## Other files
 
 - [study.py](creditstress/study.py) compares the severity models and checks TreeSHAP contributions.
-- [replay.py](creditstress/replay.py) sent 1,270,605 loan records through the local scoring and monitoring endpoints in 128 batches. [The recorded run](creditstress/replay.json) matched offline predictions exactly.
+- [replay.py](creditstress/replay.py) sent 1,270,605 loan records through the local scoring and monitoring endpoints in 128 batches. [The recorded run](creditstress/replay.json) matched an independent scoring equation within 1e-12.
 - [serve.py](creditstress/serve.py) serves the original six-input logistic model. Run `python serve.py runs/real` from the creditstress folder, or use [the Docker setup](RUNNING.md).
-- [compare.py](creditstress/compare.py) explores assumed unemployment shocks. The response to unemployment is an assumption, not an estimated economic relationship.
+- [compare.py](creditstress/compare.py) varies charge-off odds and shortfall fractions independently.
+
+## Rights
+
+I have not granted a reuse license for the original code or documentation in this repository. The dataset and third-party software remain subject to their respective terms.

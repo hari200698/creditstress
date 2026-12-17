@@ -4,7 +4,9 @@ import json, sys, threading
 from urllib.request import Request, urlopen
 from pathlib import Path
 from serve import service
-from risk import score, monitor, pd, FIELDS
+import pandas as pd
+from risk import monitor, FIELDS
+from replay import independent as score
 import numpy as np
 
 root = Path("runs/real")

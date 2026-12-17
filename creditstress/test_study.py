@@ -1,6 +1,6 @@
 """Evidence checks run with core dependencies. Extra tests activate with XGBoost."""
 
-import hashlib
+from seal import inventory
 import importlib.util
 import json
 from pathlib import Path
@@ -105,12 +105,7 @@ class Evidence(unittest.TestCase):
         )
 
     def test_manifest(self):
-        for filename, digest in load("manifest.json").items():
-            self.assertEqual(
-                hashlib.sha256(Path(filename).read_bytes()).hexdigest(),
-                digest,
-                filename,
-            )
+        self.assertEqual(load("manifest.json"),inventory())
 
 
 @unittest.skipUnless(

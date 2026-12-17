@@ -5,8 +5,8 @@ import json
 import os
 from pathlib import Path
 
-os.environ["MLFLOW_ENABLE_TELEMETRY"] = "false"
-os.environ["DO_NOT_TRACK"] = "1"
+os.environ["MLFLOW_DISABLE_TELEMETRY"] = "true"
+os.environ["DO_NOT_TRACK"] = "true"
 os.environ["MLFLOW_ALLOW_FILE_STORE"] = "true"
 import mlflow
 from mlflow import MlflowClient
@@ -151,7 +151,7 @@ def record():
         models=versions,
         gates=results["gates"],
     )
-    Path("tracking-receipt.json").write_text(json.dumps(receipt, indent=2))
+    (root / "receipt.json").write_text(json.dumps(receipt, indent=2))
     print(receipt)
 
 

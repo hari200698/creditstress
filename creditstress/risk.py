@@ -127,7 +127,7 @@ def monitor(m, df):
         psi=psi,
         review=[k for k, v in psi.items() if v >= 0.2],
         mean_pd=float(p.mean()),
-        loss_proxy=float(p @ (df.loan_amnt.astype(float) * m["severity"])),
+        loss_proxy=float(p @ (df.get("funded_amnt", df.loan_amnt).astype(float) * m["severity"])),
     )
 
 
@@ -185,12 +185,27 @@ def train(path, out, fixture=False):
     scenarios = {
         str(mult): float(
             sigmoid(np.log(p / (1 - p)) + np.log(mult))
-            @ te.loan_amnt.to_numpy()
+            @ te.funded_amnt.to_numpy()
             * m["severity"]
         )
         for mult in [1, 1.5, 2]
     }
+    def chronological(frame):
+        period = pd.to_datetime(frame.issue_d, format="%b-%Y").dt.strftime("%Y-%m")
+        return {k: monitor(m,g) for k,g in frame.groupby(period)}
+
+    changes = {}
+    prior = None
+    for yr, frame in watch.groupby("year"):
+        if prior is not None:
+            recent = {}
+            for key,(cuts,_) in m["reference"].items():
+                values = score(m,prior) if key=="score" else prior[key].astype(float)
+                recent[key] = [cuts, distribution(values,cuts)]
+            changes[str(int(yr))] = monitor(dict(m,reference=recent),frame)
+        prior = frame
     report = dict(
+        versus_previous_year=changes,
         source=m["source"],
         version=m["version"],
         eligible_term_year=initial,
@@ -206,12 +221,12 @@ def train(path, out, fixture=False):
         later_rows=raw_watch,
         later_complete=len(watch),
         drift_by_year={str(int(k)): monitor(m, g) for k, g in watch.groupby("year")},
-        drift_by_month={k: monitor(m, g) for k, g in watch.groupby("issue_d")},
+        drift_by_month=chronological(watch),
         historical={
             str(int(k)): dict(monitor(m, g), observed=float(g.target.mean()))
             for k, g in d.groupby("year")
         },
-        monthly={k: monitor(m, g) for k, g in te.groupby("issue_d")},
+        monthly=chronological(te),
     )
     out = Path(out)
     out.mkdir(exist_ok=True, parents=True)

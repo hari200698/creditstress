@@ -1,0 +1,599 @@
+{
+  "penalty_rate": 0.002,
+  "included": {
+    "n": 6529,
+    "charged": 886,
+    "funded_bad": 9205950.0,
+    "balance_share": 0.6416040126222715,
+    "recovery_share": 0.0566746204126482,
+    "shortfall_share": 0.5849293922096233
+  },
+  "excluded": {
+    "n": 1719,
+    "charged": 488,
+    "funded_bad": 4520725.0,
+    "balance_share": 0.6811196168756118,
+    "recovery_share": 0.050854429322730446,
+    "shortfall_share": 0.6302651875528814
+  },
+  "pooled": {
+    "n": 8248,
+    "charged": 1374,
+    "funded_bad": 13726675.0,
+    "balance_share": 0.6546180294936684,
+    "recovery_share": 0.05475780637246968,
+    "shortfall_share": 0.5998602231211988
+  },
+  "standard": {
+    "2012": {
+      "training": {
+        "n": 250,
+        "charged": 45,
+        "funded_bad": 463200.0,
+        "balance_share": 0.5958401986183073,
+        "recovery_share": 0.068682102763385,
+        "shortfall_share": 0.5271580958549222
+      },
+      "test": {
+        "n": 43470,
+        "charged": 5903,
+        "funded_bad": 68282200.0,
+        "balance_share": 0.5857120499925309,
+        "recovery_share": 0.05741708058615577,
+        "shortfall_share": 0.5282949694063752
+      },
+      "pd": {
+        "rate": {
+          "rows": 43470,
+          "auc": 0.6182061566292708,
+          "brier": 0.20406188800488478,
+          "predicted": 0.3545519331076636,
+          "observed": 0.13579480101219232
+        },
+        "without_rate": {
+          "rows": 43470,
+          "auc": 0.5961407160231391,
+          "brier": 0.12969459316961654,
+          "predicted": 0.21132900403958096,
+          "observed": 0.13579480101219232
+        },
+        "core": {
+          "rows": 43470,
+          "auc": 0.617368001977976,
+          "brier": 0.1823393902740121,
+          "predicted": 0.3055246656501098,
+          "observed": 0.13579480101219232
+        }
+      },
+      "tree_splits": 0,
+      "losses": {
+        "constant": {
+          "rmse": 0.24838566877641163,
+          "mse_delta_interval": [
+            0.0,
+            0.0
+          ],
+          "conditional_error": -77628.22721502867,
+          "portfolio_error": 49599021.106734365
+        },
+        "fractional": {
+          "rmse": 0.25494906770537784,
+          "mse_delta_interval": [
+            0.002581864462583306,
+            0.0041241647137301605
+          ],
+          "conditional_error": -3279561.88224157,
+          "portfolio_error": 43429281.9566347
+        },
+        "xgb": {
+          "rmse": 0.248385668841971,
+          "mse_delta_interval": [
+            -3.5254501003980723e-10,
+            3.780223883883219e-10
+          ],
+          "conditional_error": -77629.20524812693,
+          "portfolio_error": 49599018.77893841
+        }
+      }
+    },
+    "2013": {
+      "training": {
+        "n": 1811,
+        "charged": 291,
+        "funded_bad": 2972275.0,
+        "balance_share": 0.6256729811339798,
+        "recovery_share": 0.051104267331479845,
+        "shortfall_share": 0.5745687138025
+      },
+      "test": {
+        "n": 100422,
+        "charged": 12378,
+        "funded_bad": 150254225.0,
+        "balance_share": 0.5735866118240601,
+        "recovery_share": 0.07406373584503201,
+        "shortfall_share": 0.49952287597902817
+      },
+      "pd": {
+        "rate": {
+          "rows": 100422,
+          "auc": 0.6492133139022521,
+          "brier": 0.13154166930897498,
+          "predicted": 0.2556945960342881,
+          "observed": 0.12325984346059628
+        },
+        "without_rate": {
+          "rows": 100422,
+          "auc": 0.5856731597258995,
+          "brier": 0.11508552790364288,
+          "predicted": 0.20412637873551953,
+          "observed": 0.12325984346059628
+        },
+        "core": {
+          "rows": 100422,
+          "auc": 0.6433272892263162,
+          "brier": 0.11767871029488275,
+          "predicted": 0.2254138041229572,
+          "observed": 0.12325984346059628
+        }
+      },
+      "tree_splits": 280,
+      "losses": {
+        "constant": {
+          "rmse": 0.24368942210534114,
+          "mse_delta_interval": [
+            0.0,
+            0.0
+          ],
+          "conditional_error": 11275954.201641452,
+          "portfolio_error": 99923566.01751903
+        },
+        "fractional": {
+          "rmse": 0.2522761734881262,
+          "mse_delta_interval": [
+            0.0037342829972823294,
+            0.004796876409043029
+          ],
+          "conditional_error": 13983604.897127097,
+          "portfolio_error": 106977511.81872323
+        },
+        "xgb": {
+          "rmse": 0.25610664206858696,
+          "mse_delta_interval": [
+            0.005246259914495404,
+            0.0073223042055864645
+          ],
+          "conditional_error": 11584944.81892397,
+          "portfolio_error": 103434775.33564866
+        }
+      }
+    },
+    "2014": {
+      "training": {
+        "n": 6511,
+        "charged": 872,
+        "funded_bad": 9031250.0,
+        "balance_share": 0.6359972052595155,
+        "recovery_share": 0.056325526564741116,
+        "shortfall_share": 0.5796716786947744
+      },
+      "test": {
+        "n": 162570,
+        "charged": 22315,
+        "funded_bad": 270900750.0,
+        "balance_share": 0.5707998422669557,
+        "recovery_share": 0.07824993710796299,
+        "shortfall_share": 0.4925499051589927
+      },
+      "pd": {
+        "rate": {
+          "rows": 162570,
+          "auc": 0.6576963442431243,
+          "brier": 0.11503241536451365,
+          "predicted": 0.15219675765693805,
+          "observed": 0.13726394783785445
+        },
+        "without_rate": {
+          "rows": 162570,
+          "auc": 0.62253474440017,
+          "brier": 0.1165639514990086,
+          "predicted": 0.1633669433308639,
+          "observed": 0.13726394783785445
+        },
+        "core": {
+          "rows": 162570,
+          "auc": 0.6644210292266144,
+          "brier": 0.11419787167275858,
+          "predicted": 0.158892025811076,
+          "observed": 0.13726394783785445
+        }
+      },
+      "tree_splits": 377,
+      "losses": {
+        "constant": {
+          "rmse": 0.24051927490511463,
+          "mse_delta_interval": [
+            0.0,
+            0.0
+          ],
+          "conditional_error": 23601353.792173434,
+          "portfolio_error": 56560322.79416856
+        },
+        "fractional": {
+          "rmse": 0.2438036544104972,
+          "mse_delta_interval": [
+            0.0011542651260946996,
+            0.0020678070342069967
+          ],
+          "conditional_error": 26334227.425928194,
+          "portfolio_error": 60111537.23244953
+        },
+        "xgb": {
+          "rmse": 0.24322960138360383,
+          "mse_delta_interval": [
+            0.000988212859961698,
+            0.0016958687557183712
+          ],
+          "conditional_error": 22739818.141519066,
+          "portfolio_error": 56067483.07117224
+        }
+      }
+    },
+    "2015": {
+      "training": {
+        "n": 14960,
+        "charged": 1699,
+        "funded_bad": 16957575.0,
+        "balance_share": 0.6188611638161706,
+        "recovery_share": 0.05685725652328345,
+        "shortfall_share": 0.5620039072928872
+      },
+      "test": {
+        "n": 283024,
+        "charged": 42131,
+        "funded_bad": 524457275.0,
+        "balance_share": 0.5852354852547331,
+        "recovery_share": 0.07633670538748845,
+        "shortfall_share": 0.5088987798672447
+      },
+      "pd": {
+        "rate": {
+          "rows": 283024,
+          "auc": 0.6784295422674292,
+          "brier": 0.1218767869924777,
+          "predicted": 0.11616070621002124,
+          "observed": 0.14886016733563232
+        },
+        "without_rate": {
+          "rows": 283024,
+          "auc": 0.6360683081593996,
+          "brier": 0.1233550201806091,
+          "predicted": 0.13427395316430943,
+          "observed": 0.14886016733563232
+        },
+        "core": {
+          "rows": 283024,
+          "auc": 0.6844347644344498,
+          "brier": 0.12112341808901753,
+          "predicted": 0.11889660446286966,
+          "observed": 0.14886016733563232
+        }
+      },
+      "tree_splits": 438,
+      "losses": {
+        "constant": {
+          "rmse": 0.2333756040798912,
+          "mse_delta_interval": [
+            0.0,
+            0.0
+          ],
+          "conditional_error": 27851370.418180235,
+          "portfolio_error": -34681783.78542119
+        },
+        "fractional": {
+          "rmse": 0.23120922584425574,
+          "mse_delta_interval": [
+            -0.0013830999669467,
+            -0.0006335623977878909
+          ],
+          "conditional_error": 30219065.69882195,
+          "portfolio_error": -32526643.677930832
+        },
+        "xgb": {
+          "rmse": 0.23248627267631214,
+          "mse_delta_interval": [
+            -0.0008193808972252763,
+            -1.3651242951633099e-05
+          ],
+          "conditional_error": 23845395.58864903,
+          "portfolio_error": -38151818.13093752
+        }
+      }
+    }
+  },
+  "expanded_training": {
+    "2012": {
+      "training": {
+        "n": 573,
+        "charged": 155,
+        "funded_bad": 1418450.0,
+        "balance_share": 0.6333143783707568,
+        "recovery_share": 0.0529059184320913,
+        "shortfall_share": 0.5804084599386654
+      },
+      "test": {
+        "n": 43470,
+        "charged": 5903,
+        "funded_bad": 68282200.0,
+        "balance_share": 0.5857120499925309,
+        "recovery_share": 0.05741708058615577,
+        "shortfall_share": 0.5282949694063752
+      },
+      "pd": {
+        "rate": {
+          "rows": 43470,
+          "auc": 0.6182063234778167,
+          "brier": 0.15935310440686062,
+          "predicted": 0.31046190556237935,
+          "observed": 0.13579480101219232
+        },
+        "without_rate": {
+          "rows": 43470,
+          "auc": 0.6037693562181776,
+          "brier": 0.1276206330726785,
+          "predicted": 0.24168743098193235,
+          "observed": 0.13579480101219232
+        },
+        "core": {
+          "rows": 43470,
+          "auc": 0.6137963653451223,
+          "brier": 0.15120044711419708,
+          "predicted": 0.2835572078454133,
+          "observed": 0.13579480101219232
+        }
+      },
+      "tree_splits": 160,
+      "losses": {
+        "constant": {
+          "rmse": 0.2537911816188505,
+          "mse_delta_interval": [
+            0.0,
+            0.0
+          ],
+          "conditional_error": 3558423.783223929,
+          "portfolio_error": 54735574.52791476
+        },
+        "fractional": {
+          "rmse": 0.2669393149284233,
+          "mse_delta_interval": [
+            0.0050831041857716235,
+            0.008426332093230465
+          ],
+          "conditional_error": 6072119.481670083,
+          "portfolio_error": 62717473.51279065
+        },
+        "xgb": {
+          "rmse": 0.2620983697529311,
+          "mse_delta_interval": [
+            0.0031474211013183618,
+            0.005258112275350076
+          ],
+          "conditional_error": 4276355.542479086,
+          "portfolio_error": 56258625.059555486
+        }
+      }
+    },
+    "2013": {
+      "training": {
+        "n": 2962,
+        "charged": 648,
+        "funded_bad": 6115200.0,
+        "balance_share": 0.65042844714809,
+        "recovery_share": 0.04915909474468109,
+        "shortfall_share": 0.601269352403409
+      },
+      "test": {
+        "n": 100422,
+        "charged": 12378,
+        "funded_bad": 150254225.0,
+        "balance_share": 0.5735866118240601,
+        "recovery_share": 0.07406373584503201,
+        "shortfall_share": 0.49952287597902817
+      },
+      "pd": {
+        "rate": {
+          "rows": 100422,
+          "auc": 0.6492158047065276,
+          "brier": 0.1305583829404165,
+          "predicted": 0.26751411161043237,
+          "observed": 0.12325984346059628
+        },
+        "without_rate": {
+          "rows": 100422,
+          "auc": 0.5838796264920757,
+          "brier": 0.11710040143096505,
+          "predicted": 0.21964505060915562,
+          "observed": 0.12325984346059628
+        },
+        "core": {
+          "rows": 100422,
+          "auc": 0.629355037077739,
+          "brier": 0.1165584949604353,
+          "predicted": 0.22583593763891155,
+          "observed": 0.12325984346059628
+        }
+      },
+      "tree_splits": 387,
+      "losses": {
+        "constant": {
+          "rmse": 0.2531896564557592,
+          "mse_delta_interval": [
+            0.0,
+            0.0
+          ],
+          "conditional_error": 15287837.9616261,
+          "portfolio_error": 107885101.15364274
+        },
+        "fractional": {
+          "rmse": 0.2554692975751933,
+          "mse_delta_interval": [
+            0.0007273088453604818,
+            0.0016087671848620956
+          ],
+          "conditional_error": 16514993.854697207,
+          "portfolio_error": 108752716.65998322
+        },
+        "xgb": {
+          "rmse": 0.25605401866432065,
+          "mse_delta_interval": [
+            0.0006444883732555318,
+            0.0023509015180961383
+          ],
+          "conditional_error": 15281287.29323034,
+          "portfolio_error": 107091979.57299113
+        }
+      }
+    },
+    "2014": {
+      "training": {
+        "n": 8221,
+        "charged": 1354,
+        "funded_bad": 13482175.0,
+        "balance_share": 0.6492427401365136,
+        "recovery_share": 0.05461900633894894,
+        "shortfall_share": 0.5946237337975646
+      },
+      "test": {
+        "n": 162570,
+        "charged": 22315,
+        "funded_bad": 270900750.0,
+        "balance_share": 0.5707998422669557,
+        "recovery_share": 0.07824993710796299,
+        "shortfall_share": 0.4925499051589927
+      },
+      "pd": {
+        "rate": {
+          "rows": 162570,
+          "auc": 0.6576963442431243,
+          "brier": 0.11672475926776232,
+          "predicted": 0.17614271203637263,
+          "observed": 0.13726394783785445
+        },
+        "without_rate": {
+          "rows": 162570,
+          "auc": 0.6220830144588041,
+          "brier": 0.1176114096972679,
+          "predicted": 0.17911505597531024,
+          "observed": 0.13726394783785445
+        },
+        "core": {
+          "rows": 162570,
+          "auc": 0.6554639787251563,
+          "brier": 0.11556765570604308,
+          "predicted": 0.17444776246806498,
+          "observed": 0.13726394783785445
+        }
+      },
+      "tree_splits": 415,
+      "losses": {
+        "constant": {
+          "rmse": 0.2463298290296947,
+          "mse_delta_interval": [
+            0.0,
+            0.0
+          ],
+          "conditional_error": 27651876.73356063,
+          "portfolio_error": 84977458.8502163
+        },
+        "fractional": {
+          "rmse": 0.2449915234927166,
+          "mse_delta_interval": [
+            -0.0009871581008466133,
+            -0.00029262700183519714
+          ],
+          "conditional_error": 27359325.19615454,
+          "portfolio_error": 84051672.77058452
+        },
+        "xgb": {
+          "rmse": 0.24460099287502748,
+          "mse_delta_interval": [
+            -0.0012822383654201611,
+            -0.0002901247205144329
+          ],
+          "conditional_error": 24818259.350237787,
+          "portfolio_error": 80347319.57785928
+        }
+      }
+    },
+    "2015": {
+      "training": {
+        "n": 17357,
+        "charged": 2333,
+        "funded_bad": 22791175.0,
+        "balance_share": 0.6332283500082817,
+        "recovery_share": 0.05569143766338584,
+        "shortfall_share": 0.5775369123448959
+      },
+      "test": {
+        "n": 283024,
+        "charged": 42131,
+        "funded_bad": 524457275.0,
+        "balance_share": 0.5852354852547331,
+        "recovery_share": 0.07633670538748845,
+        "shortfall_share": 0.5088987798672447
+      },
+      "pd": {
+        "rate": {
+          "rows": 283024,
+          "auc": 0.6784295422674292,
+          "brier": 0.12098591545318244,
+          "predicted": 0.13050190999996664,
+          "observed": 0.14886016733563232
+        },
+        "without_rate": {
+          "rows": 283024,
+          "auc": 0.6348802882387236,
+          "brier": 0.1232310578715082,
+          "predicted": 0.1429875465562849,
+          "observed": 0.14886016733563232
+        },
+        "core": {
+          "rows": 283024,
+          "auc": 0.6837794587169526,
+          "brier": 0.12080030255106973,
+          "predicted": 0.12816895175650378,
+          "observed": 0.14886016733563232
+        }
+      },
+      "tree_splits": 478,
+      "losses": {
+        "constant": {
+          "rmse": 0.23739252568431887,
+          "mse_delta_interval": [
+            0.0,
+            0.0
+          ],
+          "conditional_error": 35997767.92031792,
+          "portfolio_error": -4081989.5113988817
+        },
+        "fractional": {
+          "rmse": 0.23281776466846485,
+          "mse_delta_interval": [
+            -0.002422735060461795,
+            -0.0019043620094464282
+          ],
+          "conditional_error": 33157166.105337787,
+          "portfolio_error": -8155876.369252086
+        },
+        "xgb": {
+          "rmse": 0.23259583616826446,
+          "mse_delta_interval": [
+            -0.0025779017338440125,
+            -0.0019349578534732285
+          ],
+          "conditional_error": 27254428.23540865,
+          "portfolio_error": -14007688.921784371
+        }
+      }
+    }
+  }
+}

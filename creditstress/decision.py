@@ -92,12 +92,14 @@ svg{{width:100%;font:13px system-ui;fill:#173b54}}summary{{cursor:pointer;color:
 @media print{{main{{padding:0}}body{{font-size:13px}}svg,table,.grid{{break-inside:avoid}}h2{{break-after:avoid}}}}
 </style></head><body><main><header><small>CREDITSTRESS &nbsp; / &nbsp; MODEL REVIEW &nbsp; · &nbsp; 36-MONTH LENDING CLUB LOANS</small></header>
 <h1>A smaller loss error in 2015 didn’t hold up across vintages.</h1>
-<p><strong>Decision · Retain the research benchmark.</strong> XGBoost reduced the 2015 shortfall error by {dollars(delta)} when we held the original charge-off probabilities fixed. After refitting the probability model for each scoring year, the severity tree never improved absolute portfolio error by more than $1.</p>
+<p>The constant model is the reference. Compare the signed dollar errors below before deciding which model to investigate. The first column uses actual charge-offs. The second also includes charge-off forecasting error. Positive values indicate overestimation.</p>
+{table("Original rolling year|Model|Actual charge-offs|Forecast charge-offs", [[yr,labels[name],dollars(v['conditional_error']),dollars(v['signed_error'])] for yr,f in folds.items() for name,v in f['severity'].items()])}
+<p>These are the archived fixed-penalty comparisons. See study/reassessment.json for the revised training windows and scaled penalties.</p>
 <div class="grid"><div class="card"><b>{sum(f['test'] for f in folds.values()):,}</b>Loans in four backtests</div><div class="card"><b>{sum(f['test_chargeoffs'] for f in folds.values()):,}</b>Charge-offs evaluated</div><div class="card"><b>{results['gates']['xgb']['dollar_wins']} / 4</b>Portfolio wins for tree severity</div></div>
 <h2>01 &nbsp; Change only severity</h2>
 <p>For the same {original['metrics']['rows']:,} loans, use the original probability of charge-off and vary the expected fraction of principal lost if charged off. The recorded principal shortfall was <b>{dollars(original['actual'])}</b>. The severity fits had just {results['frozen']['training_chargeoffs']} charged-off loans from 2007–09.</p>
 {table('Severity|Weighted RMSE|Weighted MAE|Loss estimate|Overestimate',[[labels[k],f"{v['weighted_rmse']:.4f}",f"{v['weighted_mae']:.4f}",dollars(v['estimate']),dollars(v['signed_error'])] for k,v in frozen.items()])}
-<p>The fractional model had the smallest individual severity errors. The tree came closest in total dollars. Portfolio totals can mask offsetting errors across loans.</p>
+<p>Lowest frozen RMSE was {min(results['frozen']['severity'],key=lambda k: results['frozen']['severity'][k]['weighted_rmse'])}. A lower portfolio error can come from offsetting errors.</p>
 <section><h2>02 &nbsp; Refit before each scoring year</h2>
 <p>Each year uses its own six-input charge-off model, common to all three severity estimates. Loan issuance must precede the scoring year by at least 48 months. This changes the 2015 probability model and training population, so the direction of the error can change.</p>
 <b>Estimated minus recorded principal shortfall ($ millions)</b>
@@ -109,7 +111,7 @@ svg{{width:100%;font:13px system-ui;fill:#173b54}}summary{{cursor:pointer;color:
 <p>RMSE and MAE weight each charge-off by funded principal. The denominator is original principal. This differs from exposure at the date of default. The evidence file contains paired month-resampling intervals for the change in weighted squared error.</p></details></section>
 <section><h2>03 &nbsp; Does nonlinear scoring help?</h2>
 {table('Vintage|Core AUC|Tree AUC|Core Brier|Tree Brier',[[y]+[f"{f[m][k]:.4f}" for k in ('auc','brier') for m in ('core','tree')] for y,f in folds.items()])}
-<p>The 16-input tree lost on ranking in all four years. It improved Brier score once. This comparison changes both inputs and algorithm. The earlier ablation study isolates input changes within logistic regression.</p>
+<p>The tree improved AUC in {results['gates']['pd_tree']['auc_wins']} of {len(folds)} years and Brier in {results['gates']['pd_tree']['brier_wins']}. Both inputs and algorithm changed.</p>
 <div class="grid"><div><b>Charge-off tree</b>{explain('pd')}</div><div><b>Severity tree</b>{explain('severity')}</div></div>
 <p class="note">Mean absolute TreeSHAP contributions on the raw margin for 2,000 sampled 2015 loans. Additivity checked for both models. The issued rate reflects lender underwriting. Attribution describes the fitted trees and cannot establish causation.</p></section>
 <section><h2>04 &nbsp; Serving and limits</h2>

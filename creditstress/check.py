@@ -4,7 +4,9 @@ import json, threading, sys, zipfile
 from pathlib import Path
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
-from risk import *
+import numpy as np
+import pandas as pd
+from risk import FIELDS, sigmoid, train, score, metrics
 from serve import service
 
 root = Path("fixture")

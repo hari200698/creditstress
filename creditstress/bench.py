@@ -85,7 +85,7 @@ def trial(fn):
 
 
 def run(root, mode):
-    if mode not in ("python", "spark", "sql"):
+    if mode not in ("python", "spark", "sql", "warm"):
         raise ValueError(mode)
     m = json.loads(Path("runs/real/model.json").read_text())
     all_data = dataset(root)
@@ -131,9 +131,26 @@ def run(root, mode):
                     return out.pd.to_numpy()[np.argsort(out.ordinal.to_numpy())]
 
                 ops = {"spark_sql": lambda: materialize(F.expr(expression(m)))}
-                if mode == "spark":
+                if mode in ("spark", "warm"):
                     udf = arrow_score(m)
                     ops["pandas_udf"] = lambda: materialize(udf(*FIELDS))
+            if mode == "warm":
+                # Alternate order across trials; keep the same input cache and session.
+                samples = {method: [] for method in ops}
+                for turn in range(9):
+                    for method in list(ops)[::1 if turn % 2 == 0 else -1]:
+                        start = time.perf_counter()
+                        got = ops[method]()
+                        elapsed = time.perf_counter() - start
+                        np.testing.assert_allclose(got, ref, atol=1e-12, rtol=0)
+                        if turn >= 2:
+                            samples[method].append(elapsed)
+                stats.append(dict(rows=n, seconds=samples))
+                print(stats[-1], flush=True)
+                sdf.unpersist(blocking=True)
+                if n == len(all_data):
+                    Path("evidence/warm.json").write_text(json.dumps(stats, indent=2))
+                continue
             for name, fn in ops.items():
                 got = fn()
                 np.testing.assert_allclose(got, ref, atol=1e-12, rtol=0)

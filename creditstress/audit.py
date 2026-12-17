@@ -40,12 +40,12 @@ def matrix(d):
     return x
 
 
-def estimate(a, b, cols, y):
+def estimate(a, b, cols, y, penalty=20):
     med = a[cols].median().fillna(0)
     x = a[cols].fillna(med).to_numpy()
     v = b[cols].fillna(med).to_numpy()
     mu, sd = x.mean(0), x.std(0).clip(1e-6)
-    w = fit(((x - mu) / sd).clip(-6, 6), y, 20)
+    w = fit(((x - mu) / sd).clip(-6, 6), y, penalty)
     return sigmoid(w[0] + ((v - mu) / sd).clip(-6, 6) @ w[1:])
 
 
@@ -140,6 +140,8 @@ def run(raw):
             fold["brier_delta"],
             fold["month_resampling_range"],
         )
+    te = d[d.year == 2015]
+    y = te.bad.to_numpy()
     m = json.loads(Path("runs/real/model.json").read_text())
     prior = json.loads(Path("runs/real/report.json").read_text())
     p = score(m, te)

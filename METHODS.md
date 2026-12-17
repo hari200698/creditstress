@@ -12,12 +12,22 @@ For a charged-off loan, fractional shortfall equals max(funded principal − pri
 
 The expected portfolio shortfall proxy sums funded principal × charge-off probability × conditional shortfall fraction. Conditional RMSE and MAE are calculated only on charged-off loans and weighted by funded principal. Dollar errors are predicted minus recorded. Absolute dollar error determines which estimate is closer.
 
-## Two experiments
+## Revised analysis
 
-1. Fixed 2015 retrospective. Lock the six-input scoring artifact and 283,024 scored loans. Fit severity only on 886 charged-off loans from the original 2007–09 training cohort. The original penalty was selected using 2014 final labels and would not have been available at January 2015. This comparison isolates severity for that existing model.
+The main comparison in the README comes from [reassessment.py](creditstress/reassessment.py). The file study/reassessment.json contains annual fits for 2012 through 2015. Training issuance must be strictly before January four years earlier, with a last payment before the evaluation year. This excludes the single boundary month included in the archived refits. The ridge penalty is 0.002 times the training row count for standardized logistic and principal-weighted fractional logit. Weights have mean one. I chose this sensitivity specification after seeing the earlier study. It has no independent validation claim.
+
+For each year I fit the same models twice, first on ordinary resolved loans, then adding complete out-of-policy loans with explicit outcomes. Evaluation stays on the same ordinary resolved loans. Conditional error uses actual charged-off balances at origination as weights. Portfolio error replaces the charge-off indicator with the fitted probability. Weighted RMSE measures individual fraction errors. The three measures answer different questions. No new selection rule was tuned on these results. A tree with zero splits supplies no evidence for individualized predictions.
+
+Principal repaid can include payments at different times. Reported recoveries are capped at residual principal for reconciliation. Neither field provides a dated default balance. A decline in residual balance share cannot establish an improvement in collections. The API and feature-only batch jobs use requested amount as a proxy when funded amount is absent. Historical reconciliation uses funded amount. In resolved 2015 records the two amounts coincide.
+
+The separate registry exercise uses unclipped six-input regression with a fixed penalty rate, training through 2009 or 2010, and the same 2015 cohort. It verifies release behavior retrospectively. A higher AUC alone cannot compensate for a worse Brier score or calibration gap.
+
+## Archived experiments
+
+1. Fixed 2015 retrospective. Lock the six-input scoring artifact and 283,024 scored loans. Fit severity only on 886 charged-off loans from the original 2007–09 training cohort. The served model uses penalty 100 and no standardized feature clipping. Its sigmoid bounds the logit at +/-35. The original penalty was selected using 2014 final labels and would not have been available at January 2015. This comparison isolates severity for that existing model.
 2. Four separate refits. For January of 2012, 2013, 2014 and 2015 require training issuance at least 48 months earlier and a recorded last payment before January. Use the entire subsequent origination year for evaluation. Final status dates and complete dated recoveries are unavailable. The gap and payment filter reduce timing risk but cannot guarantee information availability. The payment filter can also select against loans with no payment. See audit.json for affected counts. All refits use a fixed six-feature ridge score for loss comparisons. No tuning on the scoring year.
 
-## Candidates
+## Archived rolling candidates
 
 | Task | Specification |
 |---|---|
@@ -31,7 +41,7 @@ Tree settings are fixed at 80 rounds, depth 3, learning rate 0.06, minimum child
 
 TreeSHAP uses native booster contributions with bias removed from rankings. Verify that bias plus contributions equals raw margin before reporting average absolute contributions on a deterministic 2,000-loan sample per year. Effects are associations in a fitted model. The issued rate embeds prior lender decisions. Predictions cannot be transferred to applicants who were denied.
 
-## Screening rules
+## Historical screening rules
 
 Advance a severity challenger for further review only with lower weighted RMSE in at least three folds, lower absolute dollar error in at least three folds and a smaller final-year absolute error. The PD rule requires at least three AUC wins and three Brier wins. These are project heuristics. A pass never deploys a model. Inspect the complete results and require new data before release.
 
@@ -39,4 +49,4 @@ For each severity comparison resample 12 origination months with replacement 5,0
 
 ## Boundaries
 
-The macro scenarios in comparison.json apply explicit odds changes and are separate from the challenger tests. They do not estimate a causal response. A serious next study would use longitudinal payment histories, dated delinquency and recovery events, historical releases of macroeconomic data and new vintages.
+The scenarios in comparison.json vary charge-off odds and the shortfall fraction and are separate from the challenger tests. They do not estimate a causal response. A serious next study would use longitudinal payment histories, dated delinquency and recovery events, historical releases of macroeconomic data and new vintages.

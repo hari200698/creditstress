@@ -31,4 +31,8 @@ Use python tracking.py to import the saved metrics and native bundles into MLflo
 
 Run python decision.py and python review.py for two offline HTML reports. The GitHub notebook covers the main findings without generating either file.
 
-The unemployment series comes from [BLS via FRED](https://fred.stlouisfed.org/series/UNRATE). It is revised, monthly and seasonally adjusted. The scenario exercise uses the rate two months before issuance as context. A one percentage point increase multiplies charge-off odds by 1.05, 1.10 or 1.20 depending on the assumption chosen. These are sensitivity checks only.
+The odds scenarios in comparison.json also vary the shortfall fraction by five percentage points each way. The archived unemployment series is unused.
+
+The local HTTP demo has a ten-second socket timeout. It rejects amounts over $40,000, incomes over $61 million, DTI above 999 and inquiry counts above 33 or nonintegral. These are input checks for this dataset. Do not expose the development server publicly. The API has no authentication or concurrency quota.
+
+The static PSI reference diagnoses accumulated change. For 2017 and 2018 the training report also compares each year to the prior year with the original bin boundaries. Both triggered interest rate drift. DTI remained different from 2007-09 but did not cross the year-over-year threshold. Neither comparison establishes reduced predictive accuracy.

@@ -1,0 +1,56 @@
+{
+  "price": {
+    "revision": "1",
+    "source": "USER CSV",
+    "version": "c63c44ff8ae8",
+    "train_rows": 6514,
+    "end": 2009,
+    "evaluation": "be9a26c8d1b2fbcaada662286c29d3d1ac8143bf2d60abfd8b1e3c99861cc63b",
+    "test": {
+      "rows": 283024,
+      "auc": 0.6784295422674292,
+      "brier": 0.12103137738242516,
+      "predicted": 0.13088820595840892,
+      "observed": 0.14886016733563232
+    },
+    "constant_brier": 0.12692107709805792,
+    "passed": true
+  },
+  "six_inputs": {
+    "revision": "2",
+    "source": "USER CSV",
+    "version": "7da28730c1bb",
+    "train_rows": 6514,
+    "end": 2009,
+    "evaluation": "be9a26c8d1b2fbcaada662286c29d3d1ac8143bf2d60abfd8b1e3c99861cc63b",
+    "test": {
+      "rows": 283024,
+      "auc": 0.6800611454043629,
+      "brier": 0.12046233563754631,
+      "predicted": 0.14226112143290262,
+      "observed": 0.14886016733563232
+    },
+    "constant_brier": 0.12692107709805792,
+    "passed": true
+  },
+  "extended_training": {
+    "revision": "3",
+    "source": "USER CSV",
+    "version": "d248e4497553",
+    "train_rows": 14960,
+    "end": 2010,
+    "evaluation": "be9a26c8d1b2fbcaada662286c29d3d1ac8143bf2d60abfd8b1e3c99861cc63b",
+    "test": {
+      "rows": 283024,
+      "auc": 0.6844394493004399,
+      "brier": 0.12112695088285313,
+      "predicted": 0.1189132697864433,
+      "observed": 0.14886016733563232
+    },
+    "constant_brier": 0.12794624779639346,
+    "passed": true
+  },
+  "rejection": "Regression check failed",
+  "rollback_rows": 283024,
+  "changed_scores": 283024
+}

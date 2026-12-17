@@ -2,7 +2,8 @@
 
 import argparse, os, sys, json, shutil, subprocess, time, tempfile, uuid
 from pathlib import Path
-from cloud_input import build, reconcile
+from cloud_input import reconcile
+from row_input import build
 
 REGION = "us-east-1"
 PROFILE = "creditstress"
@@ -40,9 +41,12 @@ def check_identity(arn):
 
 def execute(job, folder):
     bucket = "s3://" + job["bucket"]
-    src = bucket + "/input/bins.parquet"
-    script = bucket + "/code/cloud_job.py"
-    for filename, target in [(folder / "bins.parquet", src), ("cloud_job.py", script)]:
+    src = bucket + "/input"
+    script = bucket + "/code/row_job.py"
+    uploads = [(folder / "row_job.py", script)]
+    for year in range(2015, 2019):
+        uploads.append((folder / f"{year}.parquet", f"{src}/vintage={year}/features.parquet"))
+    for filename, target in uploads:
         aws("s3", "cp", str(filename), target, "--only-show-errors", "--sse", "AES256")
     opts = " ".join(
         "--conf " + k + "=" + v
@@ -126,6 +130,7 @@ def execute(job, folder):
     values = [[x["VarCharValue"] for x in row["Data"]] for row in rows]
     reconcile(json.loads((folder / "expected.json").read_text()), values)
     return dict(
+        scoring="six-feature row-level Spark SQL",
         vintages=values,
         emr_usage=data.get("totalResourceUtilization"),
         athena_bytes=info["Statistics"]["DataScannedInBytes"],
@@ -189,7 +194,7 @@ def main(root):
                         raise
                     time.sleep(15)
         receipt["terraform_state_empty"] = True
-        Path("evidence/aws.json").write_text(json.dumps(receipt, indent=2))
+        Path("evidence/aws-rows.json").write_text(json.dumps(receipt, indent=2))
         print("Reconciled. Terraform state empty. Remove the access stack separately.")
 
 

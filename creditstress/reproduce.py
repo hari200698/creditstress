@@ -19,18 +19,22 @@ def main():
     src = Path(__file__).resolve().parent
     dest = args.destination.resolve()
     dest.mkdir(parents=True, exist_ok=False)
-    for name in [*src.glob("*.py"), src / "unemployment.csv"]:
+    for name in [*src.glob("*.py"), src / "unemployment.csv", src / "features.sql"]:
         shutil.copy2(name, dest / name.name)
+
+    (dest/"evidence").mkdir()
+    for name in ("python.json","spark.json"):
+        shutil.copy2(src/"evidence"/name,dest/"evidence"/name)
 
     def call(*cmd):
         print("Running", cmd[0], flush=True)
         subprocess.run([sys.executable, *cmd], cwd=dest, check=True)
 
     call("risk.py", raw, "runs/real")
-    call("audit.py", raw)
-    call("compare.py", raw)
-    call("study.py", raw)
-    call("replay.py", raw)
+    call("-c", "import sys,audit,compare,reassessment,study,replay; "
+               "d=audit.read(sys.argv[1],extra=audit.EXTRA); "
+               "audit.run(d); compare.evaluate(d); reassessment.run(d); "
+               "study.run(d); replay.replay(d)",raw)
     call("seal.py")
     call("-m", "unittest", "-v")
     call("parity.py")
@@ -51,13 +55,14 @@ def main():
         else:
             assert a == b, (a, b)
 
-    for f in ["study/results.json", "audit.json", "comparison.json"]:
+    for f in ["study/results.json", "audit.json", "comparison.json", "study/reassessment.json",
+              "runs/real/model.json", "runs/real/report.json", "replay.json"]:
         for_check = lambda p: json.loads((p / f).read_text())
         a, b = for_check(src), for_check(dest)
-        if f == "audit.json":
-            # Hashes can differ between numerical environments.
-            a["original"].pop("version")
-            b["original"].pop("version")
+        if f == "replay.json":
+            for key in ("p50_score_ms", "p95_score_ms"):
+                a.pop(key)
+                b.pop(key)
         compare(a, b)
     if args.track:
         call("tracking.py")

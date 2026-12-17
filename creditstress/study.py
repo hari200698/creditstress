@@ -22,12 +22,12 @@ CONFIG = dict(
 ROUNDS = 80
 
 
-def ridge_fraction(a, y, weights, b):
+def ridge_fraction(a, y, weights, b, penalty=20):
     """Logistic conditional mean, weighted by funded amount. No clipping of targets."""
     mu, scale = a.mean(0), a.std(0).clip(1e-6)
     x = np.column_stack([np.ones(len(a)), ((a - mu) / scale).clip(-6, 6)])
     beta = np.zeros(x.shape[1])
-    reg = np.diag([0] + [20] * (x.shape[1] - 1))
+    reg = np.diag([0] + [penalty] * (x.shape[1] - 1))
     for _ in range(60):
         p = sigmoid(x @ beta)
         h = (x.T * (weights * p * (1 - p))) @ x + reg
@@ -84,8 +84,8 @@ def fold(d, x, yr, original=None):
     te = d[d.year == yr]
     a, b = x.loc[tr.index], x.loc[te.index]
     y, z = tr.bad.to_numpy(), te.bad.to_numpy()
-    core = estimate(a, b, FIELDS, y)
     if original is None:
+        core = estimate(a, b, FIELDS, y)
         classifier, tree, imp = trees(a, y, b, "pd")
     else:
         core = score(original, te)

@@ -1,6 +1,6 @@
 import json, sys, os, hashlib
 from pathlib import Path
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pandas as pd
 from risk import FIELDS, score, monitor
 
@@ -26,6 +26,10 @@ def service(folder, port=8091):
         raise ValueError("Failed gate or mismatched report")
 
     class Handler(BaseHTTPRequestHandler):
+        def setup(self):
+            self.request.settimeout(10)
+            super().setup()
+
         def reply(self, data, status=200):
             body = json.dumps(
                 dict(version=model["version"], source=model["source"], **data),
@@ -62,6 +66,11 @@ def service(folder, port=8091):
                 ):
                     raise ValueError()
                 df = pd.DataFrame(rows)
+                # Bounds for this historical product, applied before scoring.
+                if (df.loan_amnt.gt(40000).any() or df.annual_inc.gt(61000000).any()
+                        or df.dti.gt(999).any() or df.inq_last_6mths.gt(33).any()
+                        or (df.inq_last_6mths % 1 != 0).any()):
+                    raise ValueError("Outside scoreable range")
                 result = (
                     dict(pd=score(model, df).tolist())
                     if self.path == "/score"
@@ -72,13 +81,13 @@ def service(folder, port=8091):
                         warning="Small batch: drift alerts suppressed", review=[]
                     )
                 self.reply(result)
-            except (ValueError, TypeError, OverflowError):
+            except (ValueError, TypeError, OverflowError, RecursionError):
                 self.reply(
                     dict(error="Expected array of valid numeric loans", fields=FIELDS),
                     400,
                 )
 
-    return HTTPServer((os.getenv("BIND", "127.0.0.1"), port), Handler)
+    return ThreadingHTTPServer((os.getenv("BIND", "127.0.0.1"), port), Handler)
 
 
 if __name__ == "__main__":

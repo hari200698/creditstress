@@ -1,76 +1,71 @@
-"""Offline challenger and unemployment sensitivity. Never promotes automatically."""
-
-from risk import FIELDS, features, read, fit, metrics, score, sigmoid
-import json, sys
+"""Fixed-cutoff rebuild and explicit odds/shortfall sensitivity on 2015 loans."""
+import hashlib
+import json
+import sys
+from pathlib import Path
 import numpy as np
 import pandas as pd
-from pathlib import Path
+from risk import FIELDS, features, read, fit, metrics, score, sigmoid, distribution
+from audit import shortfall
+from reassessment import RATE, split
 
 
-def evaluate(d):
-    base = json.loads(Path("runs/real/model.json").read_text())
-    d = d[(d.year <= 2015) & d.loan_status.isin(["Fully Paid", "Charged Off"])].copy()
-    for k in FIELDS:
-        d[k] = pd.to_numeric(d[k].astype(str).str.rstrip("%"), errors="coerce")
-    d = d.dropna(subset=FIELDS + ["id"])
-    d = d[(d.dti >= 0) & (d.annual_inc >= 0)].copy()
-    u = pd.read_csv("unemployment.csv", index_col="month").unemployment.sort_index()
-    assert u.index.tolist() == list(
-        pd.period_range("2006-01", "2018-12", freq="M").astype(str)
-    )
-    months = pd.to_datetime(d.issue_d, format="%b-%Y").dt.to_period("M")
-    d["lagged_rate"] = (months - 2).astype(str).map(u)
-    assert d.lagged_rate.notna().all()
+def prepare(raw):
+    d = raw.loc[(raw.year <= 2015) & raw.loan_status.isin(["Fully Paid","Charged Off"])
+                & raw[FIELDS].notna().all(axis=1) & raw.dti.ge(0) & raw.annual_inc.ge(0)].copy()
+    d["issued"] = pd.to_datetime(d.issue_d,format="%b-%Y")
+    d["paid"] = pd.to_datetime(d.last_pymnt_d,format="%b-%Y",errors="coerce")
     d["bad"] = d.loan_status.eq("Charged Off").astype(int)
-    tr = d[d.year <= 2012]
-    val = d[d.year == 2013]
+    return d
+
+
+def train_revision(d, end, price_only=False):
+    if end > 2010:
+        raise ValueError("Training window too recent for 2015")
+    tr = split(d[d.year <= end], 2015)
+    te = d[d.year == 2015].sort_values("id", key=lambda v:v.astype(str))
+    if te.id.isna().any() or te.id.astype(str).duplicated().any():
+        raise ValueError("Invalid evaluation IDs")
     x = features(tr)
-    mu = x.mean(0)
-    sd = x.std(0)
-    candidates = []
-    for penalty in [1, 20, 100]:
-        w = fit((x - mu) / sd, tr.bad.to_numpy(), penalty)
-        m = dict(mean=mu.tolist(), scale=sd.tolist(), weights=w)
-        candidates.append(
-            dict(model=m, penalty=penalty, **metrics(val.bad.to_numpy(), score(m, val)))
-        )
-    winner = min(candidates, key=lambda v: v["brier"])
-    report = dict(
-        training=len(tr),
-        validation=candidates,
-        selected=winner["penalty"],
-        comparison={},
-    )
-    for year in [2014, 2015]:
-        g = d[d.year == year]
-        y = g.bad.to_numpy()
-        report["comparison"][year] = dict(
-            deployed=metrics(y, score(base, g)),
-            challenger=metrics(y, score(winner["model"], g)),
-        )
-    # Assumed odds elasticity. Hold original severity and exposure fixed.
-    p = score(base, g)
-    amount = g.loan_amnt.to_numpy() * base["severity"]
+    mu, sd = x.mean(0), x.std(0).clip(1e-6)
+    standardized = (x-mu)/sd
+    if price_only:
+        standardized[:, [i for i,k in enumerate(FIELDS) if k != "int_rate"]] = 0
+    w = fit(standardized,tr.bad.to_numpy(),RATE*len(tr))
+    m = dict(source="USER CSV", features=FIELDS, mean=mu.tolist(),scale=sd.tolist(),
+             weights=w,reference={},severity=float(shortfall(tr).sum()/tr.loc[tr.bad==1,"funded_amnt"].sum()))
+    for k in FIELDS+["score"]:
+        v = score(m,tr) if k == "score" else tr[k]
+        cuts = np.unique(np.quantile(v,np.arange(1,10)/10)).tolist()
+        m["reference"][k] = [cuts,distribution(v,cuts).tolist()]
+    m["version"] = hashlib.sha256(json.dumps(m,sort_keys=True).encode()).hexdigest()[:12]
+    test = metrics(te.bad.to_numpy(),score(m,te))
+    baseline = float(np.mean((te.bad-tr.bad.mean())**2))
+    fingerprint = hashlib.sha256(te[["id","bad"]+FIELDS].to_csv(index=False,lineterminator="\n").encode()).hexdigest()
+    report = dict(source=m["source"], version=m["version"], train_rows=len(tr), end=end,
+                  evaluation=fingerprint,test=test,constant_brier=baseline,
+                  passed=test["auc"]>0.5 and test["brier"]<baseline)
+    return m, report
+
+
+def evaluate(raw):
+    d = prepare(raw)
+    candidates = {}
+    for year in (2009,2010):
+        m,report = train_revision(d,year)
+        candidates[year] = report
+    g = d[d.year==2015]
+    p = score(m,g)
     scenarios = []
-    for shock in [0, 2, 4]:
-        for elasticity in ([1] if shock == 0 else [1.05, 1.10, 1.20]):
-            stressed = (g.lagged_rate + shock).clip(upper=100)
-            shift = (stressed - g.lagged_rate).to_numpy() * np.log(elasticity)
-            q = sigmoid(np.log(p / (1 - p)) + shift)
-            scenarios.append(
-                dict(
-                    shock_pp=shock,
-                    odds_factor_per_point=elasticity,
-                    unemployment=float(stressed.mean()),
-                    mean_pd=float(q.mean()),
-                    loss_proxy=float(q @ amount),
-                )
-            )
-    assert scenarios[-1]["loss_proxy"] > scenarios[0]["loss_proxy"]
-    report["sensitivity"] = scenarios
-    Path("comparison.json").write_text(json.dumps(report, indent=2, allow_nan=False))
-    print(len(tr), report["comparison"], scenarios[0], scenarios[5])
+    for odds in (1,1.5,2):
+        q = sigmoid(np.log(p/(1-p))+np.log(odds))
+        for shift in (-0.05,0,0.05):
+            fraction = float(np.clip(m["severity"]+shift,0,1))
+            scenarios.append(dict(odds_multiplier=odds,shortfall_fraction=fraction,
+                                  loss_proxy=float(q @ g.funded_amnt * fraction)))
+    Path("comparison.json").write_text(json.dumps(dict(candidates=candidates,sensitivity=scenarios),indent=2))
+    print(candidates)
 
 
-if __name__ == "__main__":
-    evaluate(read(sys.argv[1]))
+if __name__=="__main__":
+    evaluate(read(sys.argv[1],extra=["last_pymnt_d"]))

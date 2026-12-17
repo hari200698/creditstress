@@ -8,6 +8,10 @@ from risk import score, features
 
 def build(root, output):
     model = json.loads(Path("runs/real/model.json").read_text())
+    report = json.loads(Path("runs/real/report.json").read_text())
+    expected_rows = report["test"]["rows"] + report["later_complete"]
+    decimals = 3
+    bound = 0.25 * 0.5 * 10**(-decimals) + 1e-12
     bins = []
     results = {}
     for yr, path in files(root):
@@ -24,7 +28,7 @@ def build(root, output):
         f = pd.DataFrame(
             dict(
                 vintage=yr,
-                margin=np.clip(m, -35, 35).round(3),
+                margin=np.clip(m, -35, 35).round(decimals),
                 principal_at_risk=a,
                 n=1,
             )
@@ -34,14 +38,14 @@ def build(root, output):
         q = 1 / (1 + np.exp(-b.margin))
         mean = float(q @ b.n / len(p))
         loss = float(q @ b.principal_at_risk)
-        if abs(mean - p.mean()) > 0.000126 or abs(loss - p @ a) > a.sum() * 0.000126:
+        if abs(mean - p.mean()) > bound or abs(loss - p @ a) > a.sum() * bound:
             raise ArithmeticError("Rounding bound exceeded")
         results[yr] = dict(
             loans=len(x), mean_pd=mean, loss_proxy=loss, unrounded=float(p @ a)
         )
     if (
         set(results) != {2015, 2016, 2017, 2018}
-        or sum(r["loans"] for r in results.values()) != 1270605
+        or sum(r["loans"] for r in results.values()) != expected_rows
     ):
         raise ValueError("Incorrect scoring population")
     output.mkdir(exist_ok=True, parents=True)
