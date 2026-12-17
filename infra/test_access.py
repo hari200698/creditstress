@@ -12,6 +12,14 @@ def test_access():
     assert user['Properties']['Users']==['creditstress-runner']
     policy=user['Properties']['PolicyDocument']
     assert len(json.dumps(policy,separators=(',',':')))<=6144
+    # Terraform reads this setting during both creation and destroy refresh.
+    assert any(
+        statement['Effect'] == 'Allow'
+        and 's3:GetAccelerateConfiguration' in statement['Action']
+        and 'arn:aws:s3:::creditstress-run-*' in statement['Resource']
+        and statement['Condition']['StringEquals']['aws:ResourceAccount'] == acct
+        for statement in policy['Statement']
+    )
     role=resources['Spark']['Properties']
     assert len(json.dumps(role['Policies'],separators=(',',':')))<=10240
     arns=re.findall(r'arn:aws:[^" ]+',json.dumps(resources))
